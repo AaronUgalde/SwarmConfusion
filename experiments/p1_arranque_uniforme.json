@@ -1,0 +1,89 @@
+{
+ "name": "p1_arranque_uniforme",
+ "_nota": "Paper 1, control A2: arranque uniforme (spawn_frac=1). ¿El enjambre sin confusión se construye, o solo se conserva la cohesión inicial? Comparar con barrido_giro_info (arranque central).",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "exacta_g03_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.05236,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g06_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g24_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g57_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.994838,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "fija_g24_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "boids"
+   }
+  },
+  "fija_g57_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.994838,
+    "pred_controller": "boids"
+   }
+  },
+  "retina_g06_con_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 1,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 1
+   }
+  }
+ }
+}

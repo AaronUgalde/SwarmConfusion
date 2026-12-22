@@ -1,0 +1,84 @@
+{
+ "name": "p1_blanco_fijo",
+ "_nota": "Paper 1, control A1: ¿evoluciona el enjambre sin confusión si el depredador no puede cambiar de blanco mientras lo ve (pred_lock=1)? Comparar con barrido_giro_info. Solo suelta el blanco cuando sale de su campo visual (por ejemplo, tras pasarse de largo).",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "exacta_g03_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.05236,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_lock": 1
+   }
+  },
+  "exacta_g06_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_lock": 1
+   }
+  },
+  "exacta_g08_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.139626,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_lock": 1
+   }
+  },
+  "exacta_g10_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_lock": 1
+   }
+  },
+  "fija_g24_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "boids",
+    "pred_lock": 1
+   }
+  },
+  "fija_g36_sin_lock": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.628319,
+    "pred_controller": "boids",
+    "pred_lock": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "name": "p1_duracion_frontera",
+ "_nota": "Paper 1, control A3: duración de la partida (1000 y 4000 pasos; 2000 en barrido_giro_info) con depredador exacto sin confusión. Si lo que importa es cuántos intentos logra el depredador por partida, la frontera debe moverse con la duración.",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "exacta_g08_sin_T1000": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.139626,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   },
+   "ticks": 1000
+  },
+  "exacta_g08_sin_T4000": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.139626,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   },
+   "ticks": 4000
+  },
+  "exacta_g10_sin_T1000": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   },
+   "ticks": 1000
+  },
+  "exacta_g10_sin_T4000": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   },
+   "ticks": 4000
+  }
+ }
+}

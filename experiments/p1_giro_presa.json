@@ -1,0 +1,62 @@
+{
+ "name": "p1_giro_presa",
+ "_nota": "Paper 1, control A3: giro de la presa (4° y 16°; 8° en barrido_giro_info) frente al depredador exacto a 6° y 10°, sin confusión. ¿La frontera depende del cociente de giros o solo del giro del depredador?",
+ "config": "configs/olson.cfg",
+ "replicates": 12,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "exacta_g06_sin_presa04": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "max_turn": 0.069813
+   }
+  },
+  "exacta_g06_sin_presa16": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "max_turn": 0.279253
+   }
+  },
+  "exacta_g10_sin_presa04": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "max_turn": 0.069813
+   }
+  },
+  "exacta_g10_sin_presa16": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "max_turn": 0.279253
+   }
+  }
+ }
+}

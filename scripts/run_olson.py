@@ -5,7 +5,8 @@ uso: python3 scripts/run_olson.py experiments/olson_replica.json [--jobs 9]
      [--conditions a,b] [--seeds 1-4]   # solo una parte del diseño (p. ej. un trabajo de GitHub Actions)
      [--summary-only]                   # no corre nada: resume lo que haya en runs/<name>/
      [--max-minutes M]                  # cada corrida se pausa tras M minutos (código 3) y se retoma al relanzar
-Diseño: {"name", "config", "replicates", "gens", "pop", "conditions": {"nombre": {"set": {...}, "evolve_pred_angle": 0}}}
+Diseño: {"name", "config", "replicates", "gens", "pop", "conditions": {"nombre": {"set": {...}, "evolve_pred_angle": 0, "ticks": 2000}}}
+("ticks", opcional, son los pasos por partida; por condición o para todo el diseño)
        opcional "first_seed" (por defecto 1): semillas first_seed..first_seed+replicates-1, para ampliar un diseño
        con más réplicas bajo el mismo "name". El resumen toma todas las carpetas seedN que existan.
 Salida: runs/<name>/<condición>/seedN/olson.csv y runs/<name>/olson_summary.csv
@@ -53,6 +54,8 @@ def main():
             cmd = [os.path.join(ROOT, "build", "olson"), "--config", os.path.join(ROOT, d["config"]),
                    "--gens", str(d["gens"]), "--pop", str(d["pop"]), "--seed", str(s), "--out", out,
                    "--evolve-pred-angle", str(c.get("evolve_pred_angle", 0))]
+            if c.get("ticks", d.get("ticks")):   # pasos por partida (por defecto, 2000)
+                cmd += ["--ticks", str(c.get("ticks", d.get("ticks")))]
             if args.max_minutes > 0:
                 cmd += ["--max-minutes", str(args.max_minutes)]
             for k, v in c.get("set", {}).items():
