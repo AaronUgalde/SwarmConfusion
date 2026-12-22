@@ -79,6 +79,31 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 ## 2. Literatura relacionada
 
+### Antecedentes directos leídos el 2026-12-22
+
+**Kunz, Züblin y Hemelrijk (2006).** *On prey grouping and predator confusion in artificial fish schools.* ALIFE X, pp. 365–371. [PDF](https://www.rug.nl/research/gelifes/tres/_pdf/kzh06_mitpress.pdf). **Texto completo. Es el antecedente más cercano al mecanismo del paper 1.**
+- **Modelo:** 100 presas y 1 depredador programado en un toro de 32 m, con todos los agentes al alcance sensorial del depredador al inicio. La presa no percibe al depredador. El depredador fija su blanco (factor 5) y **sigue recto si no encuentra presa atractiva**; mientras come se detiene y cambia de rumbo al azar. El texto no da ningún límite de giro del depredador.
+- **Modelo directo (sin evolución):** cardumen programado frente a presas independientes, con y sin confusión; varían velocidad (0.3, 0.6 y 0.9 m/s; presa a 0.3) y tiempo de manipulación (0.2 a 3.4 s).
+  - **Sin confusión, agruparse casi nunca paga:** solo con manipulación larga (más de ~2 s a 0.6 m/s y ~3 s a 0.9 m/s), porque el depredador **pierde contacto con el cardumen** mientras come.
+  - Con confusión paga siempre en los parámetros probados.
+- **Modelo evolutivo:** presas clonadas, 25 corridas de 100 generaciones, **solo con depredador confundible**; 25/25 evolucionan grupos cohesivos. Eligieron los parámetros para que agruparse no pagara sin confusión, así que **no evolucionaron sin confusión**.
+
+**Oboshi, Kato, Mutoh e Itoh (2002).** *Collective or scattering.* Artificial Life VIII, pp. 386–389. [PDF](http://alife8.alife.org/proceedings/sub3614.pdf). **Texto completo.**
+- Evolucionan 4 pesos de huida (paralelo, atracción, dos de alejarse) sobre un modelo de cardumen ya programado; 100 presas, selección individual, 10 corridas, **sin regla de confusión**. El depredador cambia de rumbo al azar si no ve presas.
+- Sube el peso de alinearse y baja el de atracción. Varían solo la velocidad del depredador (0.5 a 2 veces la presa): con más velocidad domina dispersarse. No tratan el giro.
+
+**Demšar y Lebar Bajec (2014).** *Simulated predator attacks on flocks.* Artificial Life 20:343–359. **Texto completo.** Sin evolución ni regla de confusión: compara tres tácticas contra presas sociales e individualistas. La presa social tarda más en ser atrapada cuando el depredador ataca a la más cercana o a la más aislada. Mide el tiempo hasta la **primera** captura. Velocidades fijas; no varían la maniobrabilidad.
+
+**Demšar, Štrumbelj y Lebar Bajec (2016).** *A balanced mixture of antagonistic pressures promotes the evolution of parallel movement.* Sci. Rep. 6:39428. **Texto principal completo; suplemento no leído.** Evoluciona la presa (selección individual) contra 8 depredadores que mezclan 4 tácticas. Atacar a la más cercana o a la periférica lleva a agruparse; atacar el centro o la zona densa, a dispersarse. El texto principal no describe una regla de confusión. La maniobrabilidad es un parámetro del modelo, pero lo que varían es la mezcla de tácticas.
+
+**Demšar, Hemelrijk, Hildenbrandt y Lebar Bajec (2015).** Ecol. Model. 304:22–33. **Solo resumen; no conseguí el texto.** Evoluciona las tácticas del depredador, no la presa. Falta comprobar en el texto si varían su maniobrabilidad.
+
+**Biswas, Ofria, Bryson y Wagner (2014).** *Causes vs benefits in the evolution of prey grouping.* ALIFE 14. [doi](https://doi.org/10.1162/978-0-262-32621-6-ch103). **No leído (acceso rechazado); solo el resumen, visto a través de un buscador, y la cita de Demšar 2016.** En Avida, la dilución bastaría para que evolucione el agrupamiento y no hallan un papel importante de la confusión. **Hay que leerlo antes de escribir.**
+
+**Cooper y Herbert-Read (2026).** *Coevolutionary attack and avoidance strategies in predators and grouping prey.* Phil. Trans. R. Soc. B 381:20250202. Revisión, no modelo (busqué términos en el texto completo, no lo leí entero). Útil para la introducción: cómo los depredadores rompen o aprovechan los grupos.
+
+### Otros
+
 - **Morrell, Greenwood y Ruxton (2015).** *Consequences of variation in predator attack for the evolution of the selfish herd.* Evol. Ecol. 29:107–121.
   - La complejidad de las reglas de movimiento de la presa interactúa con la estrategia de ataque (desde dentro o desde fuera del grupo).
   - No toca la maniobrabilidad ni los sentidos del depredador. Solo leí el resumen.
@@ -129,8 +154,21 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
   - la **velocidad** del depredador importa (suplemento de Olson, Knoester y Adami);
   - el **ángulo de visión** importa (Olson 2013, 2016).
 - **No encontrado:** ningún trabajo que varíe el **radio de giro** del depredador ni su **información sensorial** (persecución con posición exacta frente a retina gruesa) como determinante de si el enjambre evoluciona sin confusión. En los tres trabajos de Olson el giro está fijo en 6°.
-- **Conclusión provisional:** el ángulo parece abierto y se conecta directo con la línea de Olson, como un "cómo ataca" extendido a "con qué cuerpo y con qué ojos ataca".
+- **Conclusión provisional (anterior; ver el ajuste de abajo):** el ángulo parece abierto y se conecta directo con la línea de Olson, como un "cómo ataca" extendido a "con qué cuerpo y con qué ojos ataca".
 - **Límites de esta revisión:** no fue exhaustiva. Faltan Demšar, Hemelrijk y otros sobre ataques a cardúmenes, la literatura de tácticas de persecución y depredadores robóticos, y las búsquedas en Google Scholar y Web of Science. Hay que hacerlas antes de afirmar novedad en un manuscrito.
+
+### Ajuste de la novedad (2026-12-22, sustituye a la conclusión provisional)
+
+- **Lo que ya no se puede presentar como nuevo:**
+  - que agruparse pueda pagar sin confusión cuando el depredador pierde contacto con el grupo (Kunz et al. 2006, por el tiempo de manipulación);
+  - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, por confirmar).
+- **Lo que no encontré en ningún trabajo:**
+  - variar el **giro** del depredador y cruzarlo con el tipo de persecución y la confusión en un modelo evolutivo;
+  - que un depredador que **evoluciona** aprenda a dar vueltas para reencontrar al grupo, y que eso cree la necesidad de confusión;
+  - la intervención causal: quitar esa vuelta (`pred_search=1`) hace evolucionar el enjambre sin confusión a todos los giros probados con depredador exacto o fijo;
+  - el valle de aptitud con retina (hipótesis).
+- **Cómo contarlo:** nuestro resultado generaliza la observación de Kunz et al.: la misma condición (perder el contacto) puede venir del cuerpo y de la búsqueda del depredador, no solo de cuánto tarda en comer, y decide si el enjambre evoluciona.
+- **Límites:** faltan Biswas 2014, Demšar 2015, Turner y Pitcher 1986, Treisman 1975, Nishimura 2002 y una búsqueda en Google Scholar.
 
 ## 5. Implicaciones para el diseño (estado al 2026-12-08)
 
