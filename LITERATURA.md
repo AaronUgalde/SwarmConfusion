@@ -154,7 +154,7 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 ## 4. ¿Es novedoso lo nuestro?
 
-**Afirmación central vigente (2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de qué tan rápido vuelve el depredador al grupo tras perderlo de vista, y en eso influyen juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio. La retina, el caso de Olson, queda fuera de esta explicación.
+**Afirmación central vigente (2026-12-22):** con un depredador que conoce la posición exacta de las presas que ve, lo que hace al perderlas de vista puede decidir si el enjambre evoluciona sin confusión. La retina, el caso de Olson, queda fuera de esta explicación.
 
 **Afirmación anterior (2026-12-08, solo con arranque central, `barrido_giro_info`, 762 corridas):** si la confusión es *necesaria* para el enjambre depende de la **información sensorial y del giro** del depredador. Con información exacta y giro lento (red exacta a 3–6°, perseguidor fijo a 3–24°) el enjambre evoluciona sin confusión; con giro rápido, la confusión se vuelve necesaria. Con retina binaria la confusión es necesaria siempre, y si el depredador es ágil (≥ 12°) ni con ella hay enjambre. Olson (retina, 6°) y Li (exacta, 2.9°) quedan en regiones distintas del mismo mapa en giro e información. Pero a velocidad 1:1, como en Li, nuestro depredador casi no caza y no hay enjambre (`barrido_li`); falta probar si lo que reconcilia es la presión de depredación (`reconciliar_li`: velocidad, giro simétrico y 3 depredadores).
 
@@ -173,7 +173,6 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
   - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, con selección individual).
   - lo mismo con aprendizaje por refuerzo: Ivanov y Palamas 2022 ([arXiv 2209.06338](https://arxiv.org/abs/2209.06338)) dicen que la dilución basta para formar grupos (**solo leí el resumen**; leerlo completo antes de citarlo);
 - **Lo que no encontré en ningún trabajo:**
-  - medir qué tan rápido vuelve el depredador al grupo y relacionarlo con que el enjambre evolucione (exploratorio, solo con el exacto);
   - variar el **giro** del depredador y cruzarlo con el tipo de persecución y la confusión en un modelo evolutivo;
   - que un depredador que **evoluciona** aprenda a dar vueltas y así vuelva rápido al grupo, y que eso cree la necesidad de confusión cuando las presas empiezan juntas;
   - la intervención causal: quitar esa vuelta (`pred_search=1`) hace evolucionar el enjambre sin confusión a todos los giros probados con el depredador exacto. Con el fijo también, pero ahí la regla solo quita un ruido de giro;

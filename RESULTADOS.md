@@ -419,7 +419,7 @@ A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el ma
 Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra recta: p < 1e-4 en 10, 12, 24 y 57° (Fisher, sin corregir). A 57° uniforme la vara pasa de 7/20 a 20/20.
 
 - **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Con arranque central lo impide que el depredador vuelva sobre el grupo tras atravesarlo; con arranque uniforme, a 24° el exacto normal ya da grupos densos (20/20 en la vara).
-- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de qué tan rápido vuelve el depredador al grupo tras perderlo de vista, y en eso influyen juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio.
+- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que conoce la posición exacta de las presas que ve, lo que hace al perderlas de vista puede decidir si el enjambre evoluciona sin confusión.
 - **No es un depredador inútil:** ante presas dispersas, los evolucionados con búsqueda recta a 10, 24 y 57° dejan 0.3, 0.0 y 0.6 vivas de 50. Ante presas agrupadas dejan 20.6, 14.0 y 6.2.
 - **Dar vueltas es eficaz contra un grupo único:** el exacto normal de 57° deja 0.2 vivas de esas mismas presas agrupadas. Se parece a la búsqueda local que hacen depredadores reales; es una analogía por citar y verificar, no un resultado.
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
@@ -434,7 +434,7 @@ Solo evaluación: `scripts/controles_p1/reencuentro.{cpp,py}`. Cada depredador e
 - **La rapidez sí ordena las 21 celdas del exacto.** Con ≤ 0.77 de recuperaciones en 25 pasos hay enjambre en las 14 celdas (19/20 o más). Con ≥ 0.97 casi no hay (las 3 celdas: 12, 24 y 57° centrales, 0–10 %). Entre 0.84 y 0.97 es mixto: 10° central 40 %, 24° uniforme 100 %, 8° central 95 %, 57° uniforme 35 %. Spearman −0.64 a −0.68; sin las celdas de búsqueda recta, −0.72 a −0.75 (a 100 pasos, entre −0.09 y +0.06).
 - **No es una curva universal.** La retina recupera rápido en 73–96 % y nunca da enjambre. El fijo pierde el enjambre a 45° con 0.75–0.77, un valor con el que el exacto sí lo tiene.
 - **Límites:** había elegido la ventana de 100 pasos y falló; la de 25 se eligió después de ver los datos (exploratorio). Los depredadores evolucionaron con presas distintas en cada celda, así que es asociación. "Ver una presa" no es siempre volver al mismo grupo.
-- **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. El usuario aprobó el cambio el 2026-12-22.
+- **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. Se aprobó el 2026-12-22 y se descartó el mismo día (sección siguiente).
 
 ### La rapidez para volver falla fuera de muestra; la ventaja de agruparse ordena mejor (2026-12-22)
 
@@ -446,7 +446,23 @@ Solo evaluación. Las dos predicciones se escribieron antes de medir.
 - **La búsqueda recta devuelve la ventaja** (exacta, arranque central, 6/10/12/24/57°): de +6.7, +3.2, 0.0, −0.4, 0.0 a +25.1, +19.9, +18.8, +14.2, +6.0.
 - **Retina con búsqueda normal:** agruparse cuesta presas en 6 de 7 giros (−8 a −21), lo que encaja con que no haya enjambre.
 - **Límites:** ya conocía la ventaja de algunas celdas; las presas de prueba evolucionaron contra el exacto; "hay enjambre cuando agruparse paga" es casi lo que hace la selección, así que sirve de comprobación, no de titular.
-- **Consecuencia:** la redacción "depende de qué tan rápido vuelve el depredador al grupo" **no se sostiene**. Lo firme es la intervención: cambiar solo lo que hace el depredador exacto al perder de vista a las presas lleva de 0/30 a 20/20 a 24°.
+- **Consecuencia:** la redacción "depende de qué tan rápido vuelve el depredador al grupo" **no se sostiene**. Lo firme es la intervención: cambiar solo lo que hace el depredador exacto al perder de vista a las presas lleva de 0/30 a 20/20 a 24°. Es la idea central aprobada por el usuario el 2026-12-22.
+
+### Cambiar solo la búsqueda en el mismo depredador quita o devuelve la ventaja de agruparse (2026-12-22)
+
+Solo evaluación, `scripts/controles_p1/cambia_busqueda.py`. Mismos genomas del exacto sin confusión (arranque central, 12 semillas × 10 partidas), con `pred_search` en 0 (busca como evolucionó) o 1 (recta). Tres juegos de presas agrupadas y dos de dispersas; rango de los tres juegos. Ventaja = vivas agrupadas − dispersas, de 50.
+
+| giro | evolucionó con búsqueda libre: libre → recta | evolucionó con búsqueda recta: libre → recta |
+|---|---|---|
+| 6° | +6.9 a +12.1 → +23.2 a +26.5 | +7.3 a +12.8 → +22.2 a +25.1 |
+| 10° | +2.3 a +4.7 → +17.2 a +20.8 | −0.2 a +1.3 → +17.5 a +19.9 |
+| 12° | −0.3 a +0.1 → +15.3 a +18.3 | +1.5 a +2.5 → +15.4 a +18.8 |
+| 24° | −0.3 a −0.1 → +10.4 a +14.5 | +0.6 a +1.7 → +10.3 a +14.2 |
+| 57° | −0.2 a −0.1 → +5.0 a +8.2 | −0.4 a −0.1 → +4.4 a +6.0 |
+
+- **Se cumplió lo predicho por escrito:** poner la búsqueda recta sube la ventaja ≥ +4 a 10–57° con los tres juegos (de +5.1 a +18.3; todos los intervalos sobre 0) y quitarla la baja en los 15 casos.
+- **No caza peor a presas dispersas:** a 10–57° quedan 0.0–0.5 vivas con cualquiera de las dos búsquedas.
+- **Límites:** ya había visto una versión anterior de "poner" (`recta.py`); lo nuevo es "quitar", los tres juegos de presas y las dispersas. En los que evolucionaron con búsqueda recta, la conducta libre nunca estuvo bajo selección. Mide lo que paga agruparse, no la evolución.
 
 ### Figura principal del paper 1 (2026-12-22)
 
