@@ -419,7 +419,7 @@ A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el ma
 Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra recta: p < 1e-4 en 10, 12, 24 y 57° (Fisher, sin corregir). A 57° uniforme la vara pasa de 7/20 a 20/20.
 
 - **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Con arranque central lo impide que el depredador vuelva sobre el grupo tras atravesarlo; con arranque uniforme, a 24° el exacto normal ya da grupos densos (20/20 en la vara).
-- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de si el depredador logra reencontrar al grupo, y eso lo deciden juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio.
+- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de qué tan rápido vuelve el depredador al grupo tras perderlo de vista, y en eso influyen juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio.
 - **No es un depredador inútil:** ante presas dispersas, los evolucionados con búsqueda recta a 10, 24 y 57° dejan 0.3, 0.0 y 0.6 vivas de 50. Ante presas agrupadas dejan 20.6, 14.0 y 6.2.
 - **Dar vueltas es eficaz contra un grupo único:** el exacto normal de 57° deja 0.2 vivas de esas mismas presas agrupadas. Se parece a la búsqueda local que hacen depredadores reales; es una analogía por citar y verificar, no un resultado.
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
@@ -434,7 +434,7 @@ Solo evaluación: `scripts/controles_p1/reencuentro.{cpp,py}`. Cada depredador e
 - **La rapidez sí ordena las 21 celdas del exacto.** Con ≤ 0.77 de recuperaciones en 25 pasos hay enjambre en las 14 celdas (19/20 o más). Con ≥ 0.97 casi no hay (las 3 celdas: 12, 24 y 57° centrales, 0–10 %). Entre 0.84 y 0.97 es mixto: 10° central 40 %, 24° uniforme 100 %, 8° central 95 %, 57° uniforme 35 %. Spearman −0.64 a −0.68; sin las celdas de búsqueda recta, −0.72 a −0.75 (a 100 pasos, entre −0.09 y +0.06).
 - **No es una curva universal.** La retina recupera rápido en 73–96 % y nunca da enjambre. El fijo pierde el enjambre a 45° con 0.75–0.77, un valor con el que el exacto sí lo tiene.
 - **Límites:** había elegido la ventana de 100 pasos y falló; la de 25 se eligió después de ver los datos (exploratorio). Los depredadores evolucionaron con presas distintas en cada celda, así que es asociación. "Ver una presa" no es siempre volver al mismo grupo.
-- **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. Pendiente de que el usuario apruebe el cambio.
+- **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. El usuario aprobó el cambio el 2026-12-22.
 
 ### Figura principal del paper 1 (2026-12-22)
 
