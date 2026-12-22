@@ -23,6 +23,7 @@ struct Params {
                                   // sea su controlador: así solo cambia la información (barrido giro × información)
     int pred_retina = 0;          // 1 = depredador neural con retina binaria de 12 sectores, siempre a toda velocidad
     int pred_lock = 0;            // 1 = el depredador persigue a la misma presa mientras la vea
+    int pred_search = 0;          // 1 = sin ninguna presa a la vista, el depredador va recto (0 = lo que diga su controlador)
     int prey_stop = 0;            // 1 = la presa "retina" tiene una 2.ª salida: moverse o quedarse quieta (Olson 2013)
     double prey_accel = 0;        // > 0: la 2.ª salida de la presa "retina" acelera o frena; es el cambio máximo de la
                                   // fracción de velocidad por paso (0.05 = 20 pasos de tope a parada). No con prey_stop.

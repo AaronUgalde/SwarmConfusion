@@ -331,6 +331,7 @@ void World::step() {
             actions[i].burst = true;
         }
         if (P.pred_const && a.kind == PRED) { actions[i].throttle = 1.f; actions[i].attack = true; }
+        if (P.pred_search && a.kind == PRED && targets[i] < 0) actions[i].turn = 0.f;  // búsqueda en línea recta
     }
 
     // 2) movimiento
