@@ -1,0 +1,56 @@
+{
+ "name": "p1_busqueda_recta_otros",
+ "_nota": "Paper 1: búsqueda recta (pred_search=1) con los otros dos depredadores, fijo (45 y 57°) y retina (6 y 24°), sin confusión y con arranque central. ¿La explicación del reencuentro vale también para ellos? Comparar con barrido_giro_info. Medir con la vara única.",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "fija_g45_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.785398,
+    "pred_controller": "boids",
+    "pred_search": 1
+   }
+  },
+  "fija_g57_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 1.0,
+    "pred_controller": "boids",
+    "pred_search": 1
+   }
+  },
+  "retina_g06_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 1,
+    "pred_search": 1
+   }
+  },
+  "retina_g24_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 1,
+    "pred_search": 1
+   }
+  }
+ }
+}
