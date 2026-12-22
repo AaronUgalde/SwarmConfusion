@@ -365,9 +365,9 @@ Referencia: misma celda de `barrido_giro_info` (blanco libre, arranque central, 
 - **A3, duración: partidas más largas dan más enjambre, no menos.** Es lo contrario de lo que predice "el enjambre aparece si el depredador alcanza a atacar pocas veces por partida". No se afirma "limitación de ataques" (regla decidida de antemano).
 - **Giro de la presa: importa el giro relativo.** A velocidad 3 y con presa a 4–16°, los conteos siguen el cociente Rp/Rq: 1.2 → 0/12; 2 → 1/12 y 1/30; 2.4 → 7/20; 3 → 18/20; 4 o más → casi todas. No es general: con 3°/3° (cociente 3) hay 2/20, y a otras velocidades tampoco se cumple.
 
-### El depredador exacto no sabe buscar (hallazgo nuevo, local)
+### Qué hace el depredador al perder a la presa (hallazgo nuevo, local)
 
-- **Qué hace al perder la presa:** su red no tiene memoria, y sin entrada gira siempre igual. En los tramos largos sin blanco avanza 42 de 300 posibles en 100 pasos (exacta 24° uniforme) y 17 (exacta 24° central); el fijo avanza 268.
+- **Qué hace al perder la presa:** da vueltas. (Corrección: una versión anterior decía que su red no tiene memoria; sí tiene conexiones recurrentes, así que dar vueltas es la conducta que evolucionó, no un límite de la red.) En los tramos largos sin blanco avanza 42 de 300 posibles en 100 pasos (exacta 24° uniforme) y 17 (exacta 24° central); el fijo avanza 268.
 - **Consecuencia con arranque uniforme a 24°:** el 71 % de las partidas acaba con el depredador dando vueltas sin ver a nadie y unas 11 presas vivas. Con 6000 pasos en vez de 2000 las vivas apenas cambian (8.3 → 7.5); el fijo a 24° las acaba (5.8 → 0). A 3° y 6° eso casi no pasa en 2000 pasos (1 % y 5 %).
 - **Prueba causal** (12 semillas, 20 partidas; mismos depredadores, pero obligados a ir recto cuando no ven a nadie). Supervivientes de más por agruparse, con IC 95 % bootstrap:
 
@@ -384,7 +384,7 @@ Referencia: misma celda de `barrido_giro_info` (blanco libre, arranque central, 
 
 - **Lectura:** dar vueltas mantiene al depredador ágil pegado al grupo único del arranque central, y lo acaba; con varios grupos, lo deja lejos de los demás. Si busca recto, agruparse paga con todos los giros probados. Puede explicar parte de la diferencia exacta/fija (frontera en 10° y en 36–45°).
 - **Lo que falta:** es una intervención sobre depredadores ya evolucionados, no evolución. Que agruparse pague no garantiza que evolucione (a fija 57° no evoluciona). Hay que evolucionar con búsqueda recta.
-- **En curso:** [51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857) (`p1_busqueda_recta`, 2026-12-22 10:42 UTC, 200 corridas): evolución con `pred_search=1` a 6/10/12/24/57°, arranque central y uniforme. Comparar con `barrido_giro_info` y `p1_arranque_uniforme` (uniforme sin referencia a 10 y 12°). El parámetro reproduce exactamente la prueba causal de arriba (3 semillas comprobadas).
+- **Resuelto:** la evolución con búsqueda recta está en la sección siguiente.
 
 **Prueba de cruce repetida con dos cambios** (local; mismas 51 presas y depredadores, 20 partidas; datos en `runs/mecanismo/2026-12-22/`). Supervivientes de más por agruparse; las presas se clasifican siempre con las partidas base:
 
@@ -403,6 +403,26 @@ Referencia: misma celda de `barrido_giro_info` (blanco libre, arranque central, 
 - con Rp/Rq = 5.3 y velocidad 2: 2/20.
 
 A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el mapa se reduce a ese cociente: la velocidad y el giro de la presa cuentan por separado.
+
+### Evolución con búsqueda recta: la frontera del exacto desaparece (2026-12-22)
+
+[51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857), `p1_busqueda_recta`, 200/200 corridas completas, 13:16 UTC. Exacta sin confusión con `pred_search=1`: va recto cuando no ve a ninguna presa. "Normal" = `barrido_giro_info` (central) y `p1_arranque_uniforme` (uniforme).
+
+| giro | central, normal | central, recta | uniforme, normal | uniforme, recta | vara recta: densidad central / uniforme (k ≥ 5) |
+|---|---|---|---|---|---|
+| 6° | 29/30 | 20/20 | 18/20 | 19/20 | 31.7 / 31.8 (20/20 y 20/20) |
+| 10° | 7/20 | **20/20** | – | 20/20 | 30.8 / 26.9 (20/20 y 20/20) |
+| 12° | 1/30 | **20/20** | – | 18/20 | 31.0 / 29.8 (20/20 y 20/20) |
+| 24° | 0/30 | **20/20** | 11/20 | 19/20 | 32.2 / 32.7 (20/20 y 20/20) |
+| 57° | 0/12 | **20/20** | 4/20 | 13/20 | 32.7 / 29.9 (20/20 y 20/20) |
+
+Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra recta: p < 1e-4 en 10, 12, 24 y 57° (Fisher, sin corregir). A 57° uniforme la vara pasa de 7/20 a 20/20.
+
+- **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Lo impide que el depredador vuelva sobre el grupo tras atravesarlo.
+- **No es un depredador inútil:** ante presas dispersas, los evolucionados con búsqueda recta a 10, 24 y 57° dejan 0.3, 0.0 y 0.6 vivas de 50. Ante presas agrupadas dejan 20.6, 14.0 y 6.2.
+- **Dar vueltas es eficaz contra un grupo único:** el exacto normal de 57° deja 0.2 vivas de esas mismas presas agrupadas. Se parece a la búsqueda local que hacen depredadores reales; es una analogía por citar y verificar, no un resultado.
+- **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
+- **Lo que no explica:** por qué la retina nunca da enjambre sin confusión (mata poco: 25–34 vivas con presas dispersas), ni las celdas a velocidad 1–2 (Li). La búsqueda recta es una regla impuesta: el depredador no puede evolucionar para evitarla.
 
 ### Li et al. 2023: su "enjambre" no es el nuestro
 
