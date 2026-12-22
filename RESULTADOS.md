@@ -436,6 +436,18 @@ Solo evaluación: `scripts/controles_p1/reencuentro.{cpp,py}`. Cada depredador e
 - **Límites:** había elegido la ventana de 100 pasos y falló; la de 25 se eligió después de ver los datos (exploratorio). Los depredadores evolucionaron con presas distintas en cada celda, así que es asociación. "Ver una presa" no es siempre volver al mismo grupo.
 - **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. El usuario aprobó el cambio el 2026-12-22.
 
+### La rapidez para volver falla fuera de muestra; la ventaja de agruparse ordena mejor (2026-12-22)
+
+Solo evaluación. Las dos predicciones se escribieron antes de medir.
+
+- **Rapidez (recuperaciones en ≤ 25 pasos), 14 celdas del exacto no usadas para elegir la ventana:** predicción ≤ 0.80 → enjambre en ≥ 80 % de las semillas; ≥ 0.97 → ≤ 20 %. **Fallan 4 de las 7 celdas con predicción:** 8° y 10° con blanco fijo (0.984 y 0.979; 20/20 y 18/20), 10° con presa a 16° (0.996; 12/12) y 6° con 1000 pasos (0.641; 9/12). Las celdas de otra duración se midieron con 2000 pasos; sin contarlas, fallan 3 de 5.
+- **Ventaja de agruparse** (`scripts/controles_p1/ventaja.py`): supervivientes de 50 con presas agrupadas (exacta 57° recta) menos dispersas (exacta 24°), contra los depredadores de cada celda y en sus condiciones. Spearman con la fracción de semillas con enjambre: **0.76 [0.60, 0.85]** en 54 celdas; 0.65 [0.41, 0.81] en las 35 del exacto y 0.84 en las 10 del fijo. En las 48 celdas donde están las tres medidas: ventaja 0.77, rapidez −0.56, giro −0.21.
+- **Pero como regla sí/no aporta poco:** ventaja ≥ +1 → enjambre, ≤ 0 → no, acierta 39 de 47; decir "la retina no, los demás sí" acierta 38. Dentro del exacto, 24 de 30 contra 22 de "siempre sí". Excepciones: exacta 10° (+3.2, 8/20), 10° blanco fijo (−0.1, 18/20), 57° uniforme (+8.5, 7/20), 6° T1000 (+8.1, 9/12), 8° T1000 (+1.3, 9/20), 6° presa 4° (+2.5, 3/12), retina 3° (+6.7, 0/12) y retina 6° recta (+3.8, 1/20).
+- **La búsqueda recta devuelve la ventaja** (exacta, arranque central, 6/10/12/24/57°): de +6.7, +3.2, 0.0, −0.4, 0.0 a +25.1, +19.9, +18.8, +14.2, +6.0.
+- **Retina con búsqueda normal:** agruparse cuesta presas en 6 de 7 giros (−8 a −21), lo que encaja con que no haya enjambre.
+- **Límites:** ya conocía la ventaja de algunas celdas; las presas de prueba evolucionaron contra el exacto; "hay enjambre cuando agruparse paga" es casi lo que hace la selección, así que sirve de comprobación, no de titular.
+- **Consecuencia:** la redacción "depende de qué tan rápido vuelve el depredador al grupo" **no se sostiene**. Lo firme es la intervención: cambiar solo lo que hace el depredador exacto al perder de vista a las presas lleva de 0/30 a 20/20 a 24°.
+
 ### Figura principal del paper 1 (2026-12-22)
 
 `figuras/fig_mapa.svg` (también `.pdf` y `.png`), hecha con `scripts/figuras/fig_mapa.py` desde `figuras/fig_mapa.csv` (una fila por semilla). A: exacto con y sin confusión; B: retina con y sin confusión; C: exacto sin confusión, según búsqueda y arranque.

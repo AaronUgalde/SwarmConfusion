@@ -10,3 +10,4 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `retina_falla.py`, `valle.py`: por qué falló la predicción de retina a 6°. `valle.py` mide presas de toda densidad contra 12 depredadores por celda; lee los CSV de `vara.py`.
 
 - `reencuentro.cpp`, `reencuentro.py`: qué tan rápido recupera el contacto cada depredador tras perderlo y si eso ordena las celdas con enjambre (solo evaluación, 30 s por juego de presas).
+- `ventaja.py`: vivas agrupadas menos dispersas contra los depredadores de 57 celdas (usa el binario de `reencuentro.cpp`; 73 s).
