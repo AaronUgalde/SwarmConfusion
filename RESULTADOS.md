@@ -426,6 +426,16 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 - **Comprobación del ruido del fijo (2026-12-22, evaluación, 12 semillas × 10 partidas):** si el ruido de giro se deja en 2.4° por paso en vez de crecer con el giro máximo, la ventaja de agruparse pasa de +4.7 a +10.9 (36°), de +0.8 a +7.9 (45°) y de 0.0 a +3.8 [3.0, 4.6] (57°). Corregir la ganancia del timón (divide entre el giro de la presa) no cambia nada. **La frontera del fijo a 36–45° viene de ese ruido, no de una conducta de búsqueda.** El fijo no evoluciona: no contarlo como segunda prueba independiente de que el depredador aprende a volver.
 - **Lo que no explica:** por qué la retina nunca da enjambre sin confusión (mata poco: 25–34 vivas con presas dispersas), ni las celdas a velocidad 1–2 (Li). La búsqueda recta es una regla impuesta: el depredador no puede evolucionar para evitarla.
 
+### ¿Reencontrar al grupo predice el enjambre? Importa la rapidez, no si lo logra (2026-12-22)
+
+Solo evaluación: `scripts/controles_p1/reencuentro.{cpp,py}`. Cada depredador evolucionado sin confusión (12 semillas × 10 partidas por celda) caza a las mismas presas agrupadas, con el arranque y la búsqueda de su celda. Se mide qué parte de las veces que se queda sin ninguna presa a la vista vuelve a ver alguna en ≤ 25, 50, 100 o 200 pasos. Repetido con tres juegos de presas agrupadas, con el mismo resultado.
+
+- **Lograrlo no basta para impedir el enjambre.** Con arranque central, el exacto de 3, 6 y 8° recupera el contacto en ≤ 100 pasos el 99 % de las veces o más, y aun así hay enjambre sin confusión (29/30, 30/30 y 19/20).
+- **La rapidez sí ordena las 21 celdas del exacto.** Con ≤ 0.77 de recuperaciones en 25 pasos hay enjambre en las 14 celdas (19/20 o más). Con ≥ 0.97 casi no hay (las 3 celdas: 12, 24 y 57° centrales, 0–10 %). Entre 0.84 y 0.97 es mixto: 10° central 40 %, 24° uniforme 100 %, 8° central 95 %, 57° uniforme 35 %. Spearman −0.64 a −0.68; sin las celdas de búsqueda recta, −0.72 a −0.75 (a 100 pasos, entre −0.09 y +0.06).
+- **No es una curva universal.** La retina recupera rápido en 73–96 % y nunca da enjambre. El fijo pierde el enjambre a 45° con 0.75–0.77, un valor con el que el exacto sí lo tiene.
+- **Límites:** había elegido la ventana de 100 pasos y falló; la de 25 se eligió después de ver los datos (exploratorio). Los depredadores evolucionaron con presas distintas en cada celda, así que es asociación. "Ver una presa" no es siempre volver al mismo grupo.
+- **Consecuencia:** la frase "depende de si el depredador logra reencontrar al grupo" es demasiado fuerte. Los datos apoyan "de **qué tan rápido** vuelve al grupo", solo para el exacto. Pendiente de que el usuario apruebe el cambio.
+
 ### Figura principal del paper 1 (2026-12-22)
 
 `figuras/fig_mapa.svg` (también `.pdf` y `.png`), hecha con `scripts/figuras/fig_mapa.py` desde `figuras/fig_mapa.csv` (una fila por semilla). A: exacto con y sin confusión; B: retina con y sin confusión; C: exacto sin confusión, según búsqueda y arranque.

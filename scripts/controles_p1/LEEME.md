@@ -8,3 +8,5 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `recta.py`: ventaja de agruparse con el depredador normal y con uno que va recto sin blanco. Se corrió con una copia parchada de `src/`; hoy basta el parámetro `pred_search 1`.
 - `recta_evo.py`, `retina_busca.py`: lo mismo con depredadores ya evolucionados (exacto y fijo; retina). De aquí salieron las predicciones de `p1_busqueda_recta_otros`.
 - `retina_falla.py`, `valle.py`: por qué falló la predicción de retina a 6°. `valle.py` mide presas de toda densidad contra 12 depredadores por celda; lee los CSV de `vara.py`.
+
+- `reencuentro.cpp`, `reencuentro.py`: qué tan rápido recupera el contacto cada depredador tras perderlo y si eso ordena las celdas con enjambre (solo evaluación, 30 s por juego de presas).
