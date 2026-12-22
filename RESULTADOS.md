@@ -426,6 +426,16 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 - **Comprobación del ruido del fijo (2026-12-22, evaluación, 12 semillas × 10 partidas):** si el ruido de giro se deja en 2.4° por paso en vez de crecer con el giro máximo, la ventaja de agruparse pasa de +4.7 a +10.9 (36°), de +0.8 a +7.9 (45°) y de 0.0 a +3.8 [3.0, 4.6] (57°). Corregir la ganancia del timón (divide entre el giro de la presa) no cambia nada. **La frontera del fijo a 36–45° viene de ese ruido, no de una conducta de búsqueda.** El fijo no evoluciona: no contarlo como segunda prueba independiente de que el depredador aprende a volver.
 - **Lo que no explica:** por qué la retina nunca da enjambre sin confusión (mata poco: 25–34 vivas con presas dispersas), ni las celdas a velocidad 1–2 (Li). La búsqueda recta es una regla impuesta: el depredador no puede evolucionar para evitarla.
 
+### Figura principal del paper 1 (2026-12-22)
+
+`figuras/fig_mapa.svg` (también `.pdf` y `.png`), hecha con `scripts/figuras/fig_mapa.py` desde `figuras/fig_mapa.csv` (una fila por semilla). A: exacto con y sin confusión; B: retina con y sin confusión; C: exacto sin confusión, según búsqueda y arranque.
+
+- **Medida:** vara única (mejor presa de cada semilla, sola, 2000 pasos, arranque central, densidad final ≥ 5) en **todas** las celdas; barras = intervalo de Wilson al 95 %; 12, 20 o 30 semillas por celda.
+- **No es el conteo "en la corrida":** a 24° uniforme son 20/20 con la vara y 11/20 en la corrida; a 57° uniforme, 7/20 y 4/20. Hay que decirlo en el pie y en métodos.
+- **Umbral:** con 4 o 6 en vez de 5, ninguna celda cambia en más de una semilla.
+- **Piso de la vara:** presas casi al azar dan 3/20 ≥ 5, así que porcentajes de ese orden (exacto 12°: 3/30; retina con confusión 12°: 6/30) no se distinguen claramente del azar.
+- **Sin mostrar:** búsqueda recta con arranque uniforme (20/20 a 6, 10, 12, 24 y 57°) y el depredador fijo.
+
 ### Búsqueda recta con el fijo y la retina: 3 de 4 predicciones
 
 [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636) (`p1_busqueda_recta_otros`, 2026-12-22 20:42 UTC, 80 corridas, 20 réplicas, arranque central, sin confusión).

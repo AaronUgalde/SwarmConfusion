@@ -257,7 +257,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - ~~control `pred_lock=1`~~ hecho: la protección se mantiene (punto 0);
    - **trayectorias en el visor** del exacto frente al fijo, para ver cómo recupera la persecución cada uno;
    - **varios depredadores por celda,** no solo la mediana, para dar intervalos.
-3. **Estadística y figuras:** modelo logístico de "hay enjambre" con interacciones giro × información × confusión y tamaños de efecto; heatmap del mapa; densidad en el tiempo; dónde caen las capturas; capturas del visor ("PNG figura").
+3. **Estadística y figuras** (figura principal hecha el 2026-12-22: `figuras/fig_mapa.svg`, `scripts/figuras/fig_mapa.py`; faltan la del mecanismo y el modelo estadístico)**:** modelo logístico de "hay enjambre" con interacciones giro × información × confusión y tamaños de efecto; heatmap del mapa; densidad en el tiempo; dónde caen las capturas; capturas del visor ("PNG figura").
 4. **Redacción** (el siguiente paso grande junto con el punto 3; el mayor riesgo es el tiempo) en la plantilla de ALIFE (MIT Press, 8 páginas): introducción, métodos, réplica y sensibilidad (arena, arranque, movimiento de la presa), resultado central, mecanismo, discusión con Li. Verificar todas las referencias antes de citarlas.
 5. **Revisión con Genaro** cuando haya borrador.
 6. **Menor / opcional:** `olson2016_largo` ya terminó (0/10 enjambres, ver sección 7; falta verlo por trayectoria); un control de RL tipo Li como robustez; prueba de capacidad del cerebro (4, 8 y 16 ocultas).
