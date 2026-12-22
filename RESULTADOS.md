@@ -384,6 +384,7 @@ Referencia: misma celda de `barrido_giro_info` (blanco libre, arranque central, 
 
 - **Lectura:** dar vueltas mantiene al depredador ágil pegado al grupo único del arranque central, y lo acaba; con varios grupos, lo deja lejos de los demás. Si busca recto, agruparse paga con todos los giros probados. Puede explicar parte de la diferencia exacta/fija (frontera en 10° y en 36–45°).
 - **Lo que falta:** es una intervención sobre depredadores ya evolucionados, no evolución. Que agruparse pague no garantiza que evolucione (a fija 57° no evoluciona). Hay que evolucionar con búsqueda recta.
+- **En curso:** [51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857) (`p1_busqueda_recta`, 2026-12-22 10:42 UTC, 200 corridas): evolución con `pred_search=1` a 6/10/12/24/57°, arranque central y uniforme. Comparar con `barrido_giro_info` y `p1_arranque_uniforme` (uniforme sin referencia a 10 y 12°). El parámetro reproduce exactamente la prueba causal de arriba (3 semillas comprobadas).
 
 **Prueba de cruce repetida con dos cambios** (local; mismas 51 presas y depredadores, 20 partidas; datos en `runs/mecanismo/2026-12-22/`). Supervivientes de más por agruparse; las presas se clasifican siempre con las partidas base:
 

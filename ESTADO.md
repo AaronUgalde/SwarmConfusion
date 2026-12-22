@@ -235,7 +235,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - **no se sostiene:** la frontera del exacto en 10° es del arranque central (24° uniforme: 20/20 semillas forman grupos densos, frente a 0/30);
    - **no afirmar "limitación de ataques":** con partidas más largas hay más enjambre;
    - **mecanismo nuevo:** el depredador exacto no tiene memoria y da vueltas al perder la presa. Si se le obliga a buscar recto, agruparse paga con todos los giros (evaluación, no evolución);
-   - **siguiente, sin aprobar:** evolucionar con búsqueda recta (parámetro nuevo del motor, apagado por defecto), exacta sin confusión, arranque central y uniforme, giros alrededor y por encima de la frontera;
+   - **en curso (lanzada el 2026-12-22 a las 10:42 UTC, unas 2–3 h):** [51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857), `p1_busqueda_recta`, 200 corridas en 50 trabajos: exacta sin confusión con `pred_search=1` (parámetro nuevo: va recto sin presa a la vista), 6/10/12/24/57°, arranque central y uniforme, 20 réplicas. Decide la afirmación central: si hay enjambre a giros altos, la confusión no hace falta cuando al depredador le cuesta reencontrar al grupo; si no, el factor principal sigue siendo el giro, con la frontera condicionada al arranque;
    - **medir con la vara única** (presa sola, misma duración y arranque) al comparar arranques o duraciones; el umbral de 5 en la corrida no es comparable;
    - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad; a velocidad 3 y presa a 4–16° sí lo ordena;
    - Li mide alineación y un agrupamiento leve (0.85 de la distancia al azar), no grupos densos; no contarlo como contradicción directa.
