@@ -424,7 +424,7 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
 - **Lo que no explica:** por qué la retina nunca da enjambre sin confusión (mata poco: 25–34 vivas con presas dispersas), ni las celdas a velocidad 1–2 (Li). La búsqueda recta es una regla impuesta: el depredador no puede evolucionar para evitarla.
 
-### En curso: búsqueda recta con el fijo y la retina
+### Búsqueda recta con el fijo y la retina: 3 de 4 predicciones
 
 [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636) (`p1_busqueda_recta_otros`, 2026-12-22 20:42 UTC, 80 corridas, 20 réplicas, arranque central, sin confusión).
 
@@ -438,6 +438,30 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 | retina 24° | −20.6 | −6.8 [−10.0, −3.7] | 0/12 | **sin** enjambre |
 
 A la retina, a diferencia de los otros, le resulta más fácil cazar presas agrupadas que dispersas a partir de 6°; con búsqueda recta eso se invierte a 6°, pero no a 24 ni 57°.
+
+**Resultado (terminada 21:43 UTC, 42/42 trabajos, 80/80 semillas, todas con `pred_search = 1`):**
+
+| celda | enjambre en la corrida | densidad | vara única | vara de la referencia | ¿predicción? |
+|---|---|---|---|---|---|
+| fijo 45° | **20/20** (ref. 0/20) | 10.6 ± 0.2 | 20/20 | 2/20 | sí |
+| fijo 57° | **20/20** (ref. 0/30) | 8.3 ± 0.3 | 20/20 | 0/30 | sí |
+| retina 6° | 0/20 (ref. 0/30) | 1.1 ± 0.1 | 1/20 (semilla 9) | 0/30 | **no** |
+| retina 24° | 0/20 (ref. 0/12) | 0.7 ± 0.04 | 0/20 | 0/12 | sí |
+
+**Por qué falló la retina a 6° (análisis hecho después de ver el resultado, no predicho):** la predicción solo comparaba presas dispersas con presas muy agrupadas. Al medir presas de agrupamiento intermedio aparece un **valle**: agruparse a medias es peor que no agruparse. Presas vivas al final, contra los depredadores que evolucionaron con búsqueda recta (hasta 10 presas por tramo, de otros experimentos, × 12 depredadores × 2 partidas; ± error estándar entre presas; `scripts/controles_p1/valle.py`, `valle.csv`):
+
+| densidad de la presa sola | 0–1 | 1–2 | 2–4 | 4–8 | 8–12 | 12–16 | 16–20 | 20–25 | >25 |
+|---|---|---|---|---|---|---|---|---|---|
+| retina 6° | 26.8 | 21.9 | 20.4 | **18.4** | 20.9 | 27.5 | 28.5 | 30.9 | 33.4 |
+| retina 24° | 30.3 | 22.7 | 19.7 | 16.8 | 16.9 | 19.5 | 20.9 | 23.0 | 25.9 |
+| fijo 45° | 0.1 | 0.0 | 0.8 | 2.9 | 4.9 | 3.2 | 4.2 | 5.5 | 10.8 |
+| fijo 57° | 0.1 | 0.1 | 0.0 | 1.4 | 2.8 | 1.4 | 2.7 | 2.1 | 4.5 |
+| exacto 24° | 0.0 | 0.1 | 0.2 | 3.6 | 3.8 | 6.8 | 8.4 | 11.1 | 12.9 |
+
+- **Exacto y fijo:** la presa dispersa muere casi toda, así que agruparse un poco no cuesta nada y pronto paga. No hay valle.
+- **Retina 6°:** la dispersa ya salva a la mitad; hay que pasar de densidad ~12 para igualarla. El grupo denso sí paga, pero el camino hasta él cuesta.
+- **Retina 24°:** ni el grupo más denso alcanza a la presa dispersa.
+- **Límites:** las presas intermedias vienen de otros experimentos y pueden diferir en más que la densidad. Que el valle *impida* evolucionar el enjambre es una hipótesis; la prueba directa sería arrancar la evolución desde presas ya agrupadas y ver si el enjambre se mantiene a 6° y se pierde a 24° (el motor aún no sabe arrancar desde genomas dados).
 
 ### Li et al. 2023: su "enjambre" no es el nuestro
 

@@ -5,5 +5,6 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 
 - `vara.cpp`, `vara.py`, `vara_tab.py`: miden a todas las presas igual (solas, 2000 pasos, arranque central o uniforme) y en su propio ambiente. `vara_tab.py` lee `vara.csv` de la carpeta actual.
 - `busqueda.cpp`, `busqueda.py`: qué hace el depredador cuando no ve a ninguna presa.
-- `recta.py`: ventaja de agruparse con el depredador normal y con uno que va recto sin blanco. El segundo binario es `vara.cpp` compilado con una copia de `src/` donde, tras la línea de `pred_const` en `World::step`, se añade
-  `if (a.kind == PRED && targets[i] < 0) actions[i].turn = 0.f;`
+- `recta.py`: ventaja de agruparse con el depredador normal y con uno que va recto sin blanco. Se corrió con una copia parchada de `src/`; hoy basta el parámetro `pred_search 1`.
+- `recta_evo.py`, `retina_busca.py`: lo mismo con depredadores ya evolucionados (exacto y fijo; retina). De aquí salieron las predicciones de `p1_busqueda_recta_otros`.
+- `retina_falla.py`, `valle.py`: por qué falló la predicción de retina a 6°. `valle.py` mide presas de toda densidad contra 12 depredadores por celda; lee los CSV de `vara.py`.
