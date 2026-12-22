@@ -154,7 +154,9 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 ## 4. ¿Es novedoso lo nuestro?
 
-**Nuestra afirmación central, ya respaldada por `barrido_giro_info` (762 corridas):** si la confusión es *necesaria* para el enjambre depende de la **información sensorial y del giro** del depredador. Con información exacta y giro lento (red exacta a 3–6°, perseguidor fijo a 3–24°) el enjambre evoluciona sin confusión; con giro rápido, la confusión se vuelve necesaria. Con retina binaria la confusión es necesaria siempre, y si el depredador es ágil (≥ 12°) ni con ella hay enjambre. Olson (retina, 6°) y Li (exacta, 2.9°) quedan en regiones distintas del mismo mapa en giro e información. Pero a velocidad 1:1, como en Li, nuestro depredador casi no caza y no hay enjambre (`barrido_li`); falta probar si lo que reconcilia es la presión de depredación (`reconciliar_li`: velocidad, giro simétrico y 3 depredadores).
+**Afirmación central vigente (2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de si el depredador logra reencontrar al grupo, y eso lo deciden juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio. La retina, el caso de Olson, queda fuera de esta explicación.
+
+**Afirmación anterior (2026-12-08, solo con arranque central, `barrido_giro_info`, 762 corridas):** si la confusión es *necesaria* para el enjambre depende de la **información sensorial y del giro** del depredador. Con información exacta y giro lento (red exacta a 3–6°, perseguidor fijo a 3–24°) el enjambre evoluciona sin confusión; con giro rápido, la confusión se vuelve necesaria. Con retina binaria la confusión es necesaria siempre, y si el depredador es ágil (≥ 12°) ni con ella hay enjambre. Olson (retina, 6°) y Li (exacta, 2.9°) quedan en regiones distintas del mismo mapa en giro e información. Pero a velocidad 1:1, como en Li, nuestro depredador casi no caza y no hay enjambre (`barrido_li`); falta probar si lo que reconcilia es la presión de depredación (`reconciliar_li`: velocidad, giro simétrico y 3 depredadores).
 
 - **Ya publicado:**
   - el **modo de ataque** importa (Olson, Knoester y Adami 2016; Morrell et al. 2015; van Haren et al. 2026);
@@ -171,10 +173,10 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
   - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, con selección individual).
 - **Lo que no encontré en ningún trabajo:**
   - variar el **giro** del depredador y cruzarlo con el tipo de persecución y la confusión en un modelo evolutivo;
-  - que un depredador que **evoluciona** aprenda a dar vueltas para reencontrar al grupo, y que eso cree la necesidad de confusión;
-  - la intervención causal: quitar esa vuelta (`pred_search=1`) hace evolucionar el enjambre sin confusión a todos los giros probados con depredador exacto o fijo;
+  - que un depredador que **evoluciona** aprenda a dar vueltas para reencontrar al grupo, y que eso cree la necesidad de confusión cuando las presas empiezan juntas;
+  - la intervención causal: quitar esa vuelta (`pred_search=1`) hace evolucionar el enjambre sin confusión a todos los giros probados con el depredador exacto. Con el fijo también, pero ahí la regla solo quita un ruido de giro;
   - el valle de aptitud con retina (hipótesis).
-- **Cómo contarlo:** nuestro resultado generaliza la observación de Kunz et al.: la misma condición (perder el contacto) puede venir del cuerpo y de la búsqueda del depredador, no solo de cuánto tarda en comer, y decide si el enjambre evoluciona.
+- **Cómo contarlo:** nuestro resultado generaliza la observación de Kunz et al.: la misma condición (perder el contacto) puede venir del giro y de la búsqueda del depredador y de cómo empiezan repartidas las presas, no solo de cuánto tarda en comer, y decide si el enjambre evoluciona.
 - **Respuesta a Biswas et al. (argumento nuestro, para la introducción):** en un grupo clonal no importa a cuál presa le toca, solo cuántas mueren. Repartir el riesgo entre individuos no da ventaja, así que nuestro enjambre sin confusión no se explica por dilución individual: el grupo tiene que **reducir el total de capturas**. Los clones son una limitación para generalizar, pero aíslan ese mecanismo. No afirmar nada sobre selección individual, que no probamos.
 - **Límites:** faltan Turner y Pitcher 1986, Treisman 1975, Nishimura 2002 y una búsqueda en Google Scholar.
 

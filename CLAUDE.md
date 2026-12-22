@@ -2,7 +2,7 @@
 
 Simulador en C++17 de coevolución presa–depredador, que replica y extiende a Olson et al. (2013, 2016). Hay dos papers:
 
-- **Paper 1:** ¿hace falta la confusión para que evolucione el enjambre? Depende de la información y del giro del depredador.
+- **Paper 1:** ¿hace falta la confusión para que evolucione el enjambre? Depende de si el depredador ubica bien a sus presas y logra reencontrar al grupo (idea central en `ESTADO.md` §9).
 - **Paper 2:** ¿puede la oclusión visual crear, por sí sola, dependencia de la información social para detectar al depredador?
 
 ## Antes de cualquier cosa

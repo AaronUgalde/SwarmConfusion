@@ -14,7 +14,7 @@ Actualizado el 2026-12-22. Este documento basta para retomar el proyecto en otro
 - **Carpeta local:** `/Users/huron/proyects/SwarmConfusion`.
 - **Motor:** C++17 determinista (RNG xoshiro256**). Compila a nativo (`build/olson`, `build/eval`) y a WebAssembly (`viewer/sim.js` y `viewer/sim.wasm`).
 - **Análisis:** Python con la biblioteca estándar únicamente (sin numpy).
-- **Objetivo actual: paper 1 para ALIFE 2027** (Praga, 19–23 de julio de 2027; convocatoria publicada el 10 dic 2026: full papers ≤ 8 páginas sin referencias, **doble ciego**, plazo **21 feb 2027 AoE**; propuesta consensuada en `research_notes/propuesta_alife2027.md`). Pregunta: **¿es necesaria la confusión para que evolucione el enjambre?** Respuesta: depende de la información y del giro del depredador (sección 5). Ver el plan en la sección 9.
+- **Objetivo actual: paper 1 para ALIFE 2027** (Praga, 19–23 de julio de 2027; convocatoria publicada el 10 dic 2026: full papers ≤ 8 páginas sin referencias, **doble ciego**, plazo **21 feb 2027 AoE**; propuesta consensuada en `research_notes/propuesta_alife2027.md`). Pregunta: **¿es necesaria la confusión para que evolucione el enjambre?** Respuesta corta: depende de si el depredador ubica bien a sus presas y logra reencontrar al grupo (idea central en la sección 9). Ver el plan en la sección 9.
 - **Después: paper 2 (oclusión visual),** decidido con el usuario el 2026-12-07; ver la sección 10.
 
 ## 2. Preferencias del usuario (respetarlas)
@@ -149,7 +149,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
 | 45° | — | — | 0/20 / **20/20** |
 | 57° | 0/12 / 0/12 | 0/12 / **12/12** | 0/30 / **12/12** |
 
-- **La necesidad de la confusión depende de la información y del giro:** con información exacta y giro lento, el enjambre evoluciona **sin** confusión; con giro rápido, sin confusión el depredador casi extermina a la presa y la confusión se vuelve necesaria. La frontera se corre con la calidad de la persecución (exacta aprendida: cerca de 10°; fija: entre 36° y 45°).
+- **(Lectura del 2026-12-08, solo con arranque central; ver la idea central corregida en la sección 9.) La necesidad de la confusión depende de la información y del giro:** con información exacta y giro lento, el enjambre evoluciona **sin** confusión; con giro rápido, sin confusión el depredador casi extermina a la presa y la confusión se vuelve necesaria. La frontera se corre con la calidad de la persecución (exacta aprendida: cerca de 10°; fija: entre 36° y 45°).
 - **Con retina, la confusión es necesaria siempre, pero deja de bastar si el depredador es ágil:** el enjambre cae de 80 % a 6° a 20–30 % a 10–12° y desaparece a 24° (se forma y se erosiona).
 - **Con información exacta, la confusión siempre basta.**
 - **Li et al. 2023: no se reconcilia (`reconciliar_li`, GitHub 47992722334, 2026-12-08).** Su depredador ve posiciones exactas y gira 2.9° por paso, pero va a la misma velocidad que la presa y ambos giran igual. Con depredador exacto a 3°, sin confusión:
@@ -236,8 +236,13 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - **no afirmar "limitación de ataques":** con partidas más largas hay más enjambre;
    - **mecanismo nuevo:** el depredador exacto evolucionó para dar vueltas al perder la presa (su red sí tiene recurrencia); así reencuentra al grupo único y lo acaba;
    - **evolución con búsqueda recta terminada:** [51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857), `p1_busqueda_recta` (`pred_search=1`), 200/200. **La frontera del exacto desaparece:** 20/20 enjambres sin confusión a 6, 10, 12, 24 y 57° con arranque central. El giro por sí solo no decide; decide si el depredador puede volver sobre el grupo tras atravesarlo;
-   - **idea central del paper 1 (aprobada por el usuario el 2026-12-22):** con depredador exacto o fijo, el giro rápido hace necesaria la confusión solo porque le permite volver sobre el grupo; si no puede, el enjambre evoluciona sin confusión a todos los giros probados. Con retina eso no basta: dispersarse ya protege y agruparse a medias es peor;
-   - **fijo y retina con búsqueda recta, terminado:** [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636), `p1_busqueda_recta_otros`, 80/80. Fijo 45 y 57°: 20/20 (antes 0). Retina 6 y 24°: 0/20. Tres de cuatro predicciones; falló retina 6°, que tiene un valle de aptitud (RESULTADOS.md);
+   - **idea central del paper 1 (corregida y aprobada por el usuario el 2026-12-22; sustituye a la versión anterior del mismo día):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de si el depredador logra reencontrar al grupo, y eso lo deciden juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio;
+     - **la sostiene el depredador exacto:** 24° sin confusión da 0/30 con arranque central, 20/20 con búsqueda recta y 20/20 en la vara única con arranque uniforme (11/20 en la corrida); a 57° uniforme es mixto (7/20 en la vara);
+     - **el fijo es solo apoyo secundario:** no evoluciona, y su frontera a 36–45° viene de un ruido de giro que crece con el giro máximo;
+     - **la retina, el caso de Olson, queda fuera de la explicación:** sin confusión nunca da enjambre. El valle de aptitud a 6° es una hipótesis;
+     - **no decir** "el giro rápido hace necesaria la confusión" sin añadir que vale para presas que empiezan juntas;
+     - **límites que hay que declarar:** búsqueda recta impuesta, presas clonadas y un solo modelo;
+   - **fijo y retina con búsqueda recta, terminado:** [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636), `p1_busqueda_recta_otros`, 80/80. Fijo 45 y 57°: 20/20 (antes 0). Retina 6 y 24°: 0/20. Tres de cuatro predicciones, pero el fijo no cuenta como prueba independiente (ver la idea central); falló retina 6°, que tiene un valle de aptitud (RESULTADOS.md);
    - **literatura (2026-12-22):** Kunz et al. 2006 ya observó que, sin confusión, agruparse paga si el depredador pierde contacto con el grupo. Hay que citarlo como antecedente directo; lo nuevo es el giro, la búsqueda que evoluciona y la intervención (LITERATURA.md §4). Biswas 2014 y Demšar 2015 ya leídos: ninguno varía el giro. Biswas obtiene agrupamiento sin confusión con selección individual y critica los modelos clonales por eliminar la dilución; hay que responderle en la introducción;
    - **experimentos principales cerrados (decisión del usuario, 2026-12-22):** no se lanza nada más para el paper 1. La prueba de arrancar desde presas agrupadas con retina queda fuera; el valle va en la discusión como hipótesis;
    - **medir con la vara única** (presa sola, misma duración y arranque) al comparar arranques o duraciones; el umbral de 5 en la corrida no es comparable;
@@ -249,11 +254,11 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - Ronda 2: `barrido_li`, `barrido_giro_info_mas` y `barrido_giro_info_frontera` (runs 47899183761, 47899192862 y 47899200334).
    - **Siguiente para el paper:** contar a Li como diferencia abierta. La ventaja de giro de la presa es la candidata a mecanismo, a probar en el punto 2.
 2. **Mecanismo: primera ronda hecha (2026-12-08, sección 5 y RESULTADOS.md).** `build/eval --ataques`, `scripts/mecanismo_cruce.py`, `scripts/mecanismo_analisis.py` y `runs/mecanismo/cruce.csv`. Lo que paga agruparse cambia de signo en las fronteras evolutivas; el grupo provoca pasadas de largo y el giro fija cuántos reintentos logra el depredador. Pendiente:
-   - **control `pred_lock=1`:** ¿desaparece la protección si el depredador no cambia de blanco?
+   - ~~control `pred_lock=1`~~ hecho: la protección se mantiene (punto 0);
    - **trayectorias en el visor** del exacto frente al fijo, para ver cómo recupera la persecución cada uno;
    - **varios depredadores por celda,** no solo la mediana, para dar intervalos.
 3. **Estadística y figuras:** modelo logístico de "hay enjambre" con interacciones giro × información × confusión y tamaños de efecto; heatmap del mapa; densidad en el tiempo; dónde caen las capturas; capturas del visor ("PNG figura").
-4. **Redacción** en la plantilla de ALIFE (MIT Press, 8 páginas): introducción, métodos, réplica y sensibilidad (arena, arranque, movimiento de la presa), resultado central, mecanismo, discusión con Li. Verificar todas las referencias antes de citarlas.
+4. **Redacción** (el siguiente paso grande junto con el punto 3; el mayor riesgo es el tiempo) en la plantilla de ALIFE (MIT Press, 8 páginas): introducción, métodos, réplica y sensibilidad (arena, arranque, movimiento de la presa), resultado central, mecanismo, discusión con Li. Verificar todas las referencias antes de citarlas.
 5. **Revisión con Genaro** cuando haya borrador.
 6. **Menor / opcional:** `olson2016_largo` ya terminó (0/10 enjambres, ver sección 7; falta verlo por trayectoria); un control de RL tipo Li como robustez; prueba de capacidad del cerebro (4, 8 y 16 ocultas).
 

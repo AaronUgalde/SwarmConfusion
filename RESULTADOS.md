@@ -189,7 +189,7 @@ Densidad media ± EE del último 10 % de generaciones; entre corchetes, réplica
 Supervivientes (de 50) sin / con confusión: retina 26–34 / 30–40 en todos los giros; exacta 26 / 40 a 3°, 13 / 37 a 6°,
 2 / 29 a 12°, 1.6 / 19 a 24°, 2.4 / 5.4 a 57°; fija 28 / 40 a 3° y baja con el giro hasta 0 / 14 a 57°.
 
-- **Que la confusión sea necesaria depende de la información y del giro del depredador.** Con información exacta y giro lento
+- **Que la confusión sea necesaria depende de la información y del giro del depredador** (lectura de esta ronda, solo con arranque central; corregida el 2026-12-22, ver "Evolución con búsqueda recta")**.** Con información exacta y giro lento
   (exacta a 3–6°, fija a 3–24°), el enjambre evoluciona **sin confusión** en 11–12 de 12 réplicas. Con giro rápido (exacta desde
   12°, fija a 57°) ya no: sin confusión el depredador casi extermina a la presa (1.5–2.4 supervivientes) y no hay enjambre, y con
   confusión el enjambre aparece en 12/12. La frontera se corre a giros más rápidos cuanto mejor es la persecución (exacta
@@ -418,7 +418,8 @@ A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el ma
 
 Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra recta: p < 1e-4 en 10, 12, 24 y 57° (Fisher, sin corregir). A 57° uniforme la vara pasa de 7/20 a 20/20.
 
-- **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Lo impide que el depredador vuelva sobre el grupo tras atravesarlo.
+- **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Con arranque central lo impide que el depredador vuelva sobre el grupo tras atravesarlo; con arranque uniforme, a 24° el exacto normal ya da grupos densos (20/20 en la vara).
+- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que ubica bien a sus presas, el enjambre puede evolucionar sin confusión. Que haga falta depende de si el depredador logra reencontrar al grupo, y eso lo deciden juntos su giro, su forma de buscar y cómo están repartidas las presas al inicio.
 - **No es un depredador inútil:** ante presas dispersas, los evolucionados con búsqueda recta a 10, 24 y 57° dejan 0.3, 0.0 y 0.6 vivas de 50. Ante presas agrupadas dejan 20.6, 14.0 y 6.2.
 - **Dar vueltas es eficaz contra un grupo único:** el exacto normal de 57° deja 0.2 vivas de esas mismas presas agrupadas. Se parece a la búsqueda local que hacen depredadores reales; es una analogía por citar y verificar, no un resultado.
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
