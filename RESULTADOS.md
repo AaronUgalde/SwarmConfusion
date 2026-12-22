@@ -424,6 +424,21 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
 - **Lo que no explica:** por qué la retina nunca da enjambre sin confusión (mata poco: 25–34 vivas con presas dispersas), ni las celdas a velocidad 1–2 (Li). La búsqueda recta es una regla impuesta: el depredador no puede evolucionar para evitarla.
 
+### En curso: búsqueda recta con el fijo y la retina
+
+[51163496638](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51163496638) (`p1_busqueda_recta_otros`, 2026-12-22 20:36 UTC, 80 corridas, 20 réplicas, arranque central, sin confusión).
+
+**Predicciones escritas antes de ver los resultados,** a partir de la ventaja de agruparse ante depredadores ya evolucionados (12 semillas, 10 partidas en retina y 20 en fijo; `scripts/controles_p1/retina_busca.py` y `recta_evo.py`):
+
+| celda | ventaja normal | ventaja recta | referencia | predicción con búsqueda recta |
+|---|---|---|---|---|
+| fijo 45° | +0.9 | +7.5 [6.8, 8.3] | 0/20 | enjambre |
+| fijo 57° | 0.0 | +3.7 [2.8, 4.9] | 0/30 | enjambre |
+| retina 6° | −7.9 | +6.1 [2.9, 9.3] | 0/30 | enjambre |
+| retina 24° | −20.6 | −6.8 [−10.0, −3.7] | 0/12 | **sin** enjambre |
+
+A la retina, a diferencia de los otros, le resulta más fácil cazar presas agrupadas que dispersas a partir de 6°; con búsqueda recta eso se invierte a 6°, pero no a 24 ni 57°.
+
 ### Li et al. 2023: su "enjambre" no es el nuestro
 
 - **Su medida:** DoS = distancia media al vecino más cercano / √2·lado; DoA = |h_j + h_k|/2 con ese vecino. Entrena con 10 presas en un toro de 2 m. Al azar, DoS esperado = 0.5/√10/√2 = 22.4 %, justo su valor inicial (22 %). Termina en 19 %: **0.85 de la distancia al azar** (0.67 al final de un episodio). El DoA sube de 0.65 a 0.82 (azar: 0.64). O sea, alineación clara y agrupamiento leve.
