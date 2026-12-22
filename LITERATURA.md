@@ -96,9 +96,16 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 **Demšar, Štrumbelj y Lebar Bajec (2016).** *A balanced mixture of antagonistic pressures promotes the evolution of parallel movement.* Sci. Rep. 6:39428. **Texto principal completo; suplemento no leído.** Evoluciona la presa (selección individual) contra 8 depredadores que mezclan 4 tácticas. Atacar a la más cercana o a la periférica lleva a agruparse; atacar el centro o la zona densa, a dispersarse. El texto principal no describe una regla de confusión. La maniobrabilidad es un parámetro del modelo, pero lo que varían es la mezcla de tácticas.
 
-**Demšar, Hemelrijk, Hildenbrandt y Lebar Bajec (2015).** Ecol. Model. 304:22–33. **Solo resumen; no conseguí el texto.** Evoluciona las tácticas del depredador, no la presa. Falta comprobar en el texto si varían su maniobrabilidad.
+**Demšar, Hemelrijk, Hildenbrandt y Lebar Bajec (2015).** *Simulating predator attacks on schools: evolving composite tactics.* Ecol. Model. 304:22–33. **Texto completo.**
+- Evoluciona **solo el depredador** (20 corridas de 500 generaciones); la presa es un cardumen programado de 100. Con confusión (1/N) y sin ella. Depredador 1.5 veces más rápido y menos maniobrable, con **ambos valores fijos**; visión de 360° y 400 cuerpos de alcance.
+- Con confusión conviene atacar a la presa más periférica o dispersar primero al grupo; sin confusión, a la más cercana o a la central.
+- **Hueco que declaran:** sin presa a la vista el depredador sigue recto; admiten que puede ser poco realista y eligen los parámetros para que casi nunca ocurra. Nuestro resultado depende justo de ese caso.
 
-**Biswas, Ofria, Bryson y Wagner (2014).** *Causes vs benefits in the evolution of prey grouping.* ALIFE 14. [doi](https://doi.org/10.1162/978-0-262-32621-6-ch103). **No leído (acceso rechazado); solo el resumen, visto a través de un buscador, y la cita de Demšar 2016.** En Avida, la dilución bastaría para que evolucione el agrupamiento y no hallan un papel importante de la confusión. **Hay que leerlo antes de escribir.**
+**Biswas, Ofria, Bryson y Wagner (2014).** *Causes vs benefits in the evolution of prey grouping.* ALIFE 14. [doi](https://doi.org/10.7551/978-0-262-32621-6-ch103). **Texto completo.**
+- Avida, toro de 101 × 101 celdas, presas y depredadores coevolucionan con **selección individual**, 30 réplicas por tratamiento. Un ataque da a una presa al azar de la celda de enfrente.
+- **Sin confusión evoluciona el agrupamiento:** índice de 0.068 sin depredadores a 0.485 con ellos (mucha dispersión: 0.017–0.948). Ocurre también con depredadores ciegos. Ninguna de sus cinco formas de confusión lo aumenta de modo importante. Con 100 depredadores en vez de 50, menos poblaciones se agrupan.
+- Varían visión, alcance y número de depredadores; no el giro ni lo que hace el depredador al perder al grupo.
+- **Su crítica nos toca:** dicen que Kunz 2006 y Olson 2013 solo muestran el efecto en **grupos clonales**, un caso raro que **elimina la dilución**. Nosotros también usamos clones.
 
 **Cooper y Herbert-Read (2026).** *Coevolutionary attack and avoidance strategies in predators and grouping prey.* Phil. Trans. R. Soc. B 381:20250202. Revisión, no modelo (busqué términos en el texto completo, no lo leí entero). Útil para la introducción: cómo los depredadores rompen o aprovechan los grupos.
 
@@ -161,14 +168,15 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 - **Lo que ya no se puede presentar como nuevo:**
   - que agruparse pueda pagar sin confusión cuando el depredador pierde contacto con el grupo (Kunz et al. 2006, por el tiempo de manipulación);
-  - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, por confirmar).
+  - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, con selección individual).
 - **Lo que no encontré en ningún trabajo:**
   - variar el **giro** del depredador y cruzarlo con el tipo de persecución y la confusión en un modelo evolutivo;
   - que un depredador que **evoluciona** aprenda a dar vueltas para reencontrar al grupo, y que eso cree la necesidad de confusión;
   - la intervención causal: quitar esa vuelta (`pred_search=1`) hace evolucionar el enjambre sin confusión a todos los giros probados con depredador exacto o fijo;
   - el valle de aptitud con retina (hipótesis).
 - **Cómo contarlo:** nuestro resultado generaliza la observación de Kunz et al.: la misma condición (perder el contacto) puede venir del cuerpo y de la búsqueda del depredador, no solo de cuánto tarda en comer, y decide si el enjambre evoluciona.
-- **Límites:** faltan Biswas 2014, Demšar 2015, Turner y Pitcher 1986, Treisman 1975, Nishimura 2002 y una búsqueda en Google Scholar.
+- **Respuesta a Biswas et al. (argumento nuestro, para la introducción):** en un grupo clonal no importa a cuál presa le toca, solo cuántas mueren. Repartir el riesgo entre individuos no da ventaja, así que nuestro enjambre sin confusión no se explica por dilución individual: el grupo tiene que **reducir el total de capturas**. Los clones son una limitación para generalizar, pero aíslan ese mecanismo. No afirmar nada sobre selección individual, que no probamos.
+- **Límites:** faltan Turner y Pitcher 1986, Treisman 1975, Nishimura 2002 y una búsqueda en Google Scholar.
 
 ## 5. Implicaciones para el diseño (estado al 2026-12-08)
 
