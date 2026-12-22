@@ -328,11 +328,62 @@ Corchetes: IC de Wilson al 95 %. Medidas sobre el último 10 % de generaciones (
 
 ## Controles A1–A3 del paper 1 y métrica de Li (2026-12-22)
 
-**En curso en GitHub:** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), lanzada el 2026-12-22 a las 07:03 UTC, 103 trabajos, 412 corridas de 1200 generaciones, todas sin confusión salvo `retina_g06_con_unif`:
-- `p1_blanco_fijo` (120): `pred_lock=1`; exacta 3/6/8/10° y fija 24/36°.
-- `p1_arranque_uniforme` (140): `spawn_frac=1`; exacta 3/6/24/57°, fija 24/57° y retina 6° con confusión.
-- `p1_duracion_g06` (24) y `p1_duracion_frontera` (80): exacta 6/8/10° con partidas de 1000 y 4000 pasos (opción nueva `ticks` de `run_olson.py`).
-- `p1_giro_presa` (48): presa a 4° y 16° frente a exacta 6/10°.
+**Terminado:** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), lanzada el 2026-12-22 a las 07:03 UTC y terminada a las 10:27; 412/412 corridas completas de 1200 generaciones, sin trabajos fallidos. Diseños `experiments/p1_*.json`, datos en `runs/p1_*`, análisis en `scripts/controles_p1/`. Todas sin confusión salvo `retina_g06_con_unif`.
+
+**Dos medidas.** "En la corrida" es el conteo habitual (densidad ≥ 5, media de la partida, último 10 % de generaciones). Esa medida depende de la duración, del arranque y de las muertes, así que no compara bien estos controles. "Vara única": la mejor presa de cada semilla, **sola**, 2000 pasos, arranque central, 20 partidas; densidad del último 10 % de la partida. Piso: 20 cerebros casi al azar dan 2.1 de media y 3/20 pasan de 5, de modo que en la vara un 15–20 % no es señal.
+
+| condición | en la corrida | referencia | p (Fisher) | vara: densidad (k ≥ 5) | vara de la referencia |
+|---|---|---|---|---|---|
+| exacta 3°, blanco fijo | 18/20 | 29/30 | 0.56 | 30.1 (20/20) | 29.6 (29/30) |
+| exacta 6°, blanco fijo | 20/20 | 29/30 | – | 27.1 (20/20) | 23.9 (30/30) |
+| exacta 8°, blanco fijo | 20/20 | 18/20 | 0.49 | 22.5 (20/20) | 20.9 (19/20) |
+| exacta 10°, blanco fijo | **17/20** | 7/20 | 0.003 | 20.5 (18/20) | 10.0 (8/20) |
+| fija 24°, blanco fijo | 20/20 | 30/30 | – | 30.3 (20/20) | 32.5 (30/30) |
+| fija 36°, blanco fijo | 20/20 | 18/20 | 0.49 | 32.2 (20/20) | 28.6 (18/20) |
+| exacta 3°, uniforme | 15/20 | 29/30 | 0.03 | 26.0 (19/20) | 29.6 (29/30) |
+| exacta 6°, uniforme | 18/20 | 29/30 | 0.56 | 29.6 (20/20) | 23.9 (30/30) |
+| exacta 24°, uniforme | **11/20** | 0/30 | 5e-6 | **28.7 (20/20)** | 0.6 (0/30) |
+| exacta 57°, uniforme | 4/20 | 0/12 | 0.27 | 11.5 (7/20) | 0.4 (0/12) |
+| fija 24°, uniforme | 17/20 | 30/30 | 0.06 | 30.8 (20/20) | 32.5 (30/30) |
+| fija 57°, uniforme | 0/20 | 0/30 | – | 0.2 (0/20) | 0.4 (0/30) |
+| retina 6° con confusión, uniforme | 11/20 | 24/30 | 0.11 | 22.9 (19/20) | 24.1 (25/30) |
+| exacta 6°, 1000 pasos | 5/12 | 29/30 | 2e-4 | 17.4 (9/12) | 23.9 (30/30) |
+| exacta 6°, 4000 pasos | 12/12 | 29/30 | – | 26.6 (12/12) | 23.9 (30/30) |
+| exacta 8°, 1000 pasos | **3/20** | 18/20 | 3e-6 | 8.7 (9/20) | 20.9 (19/20) |
+| exacta 8°, 4000 pasos | 20/20 | 18/20 | 0.49 | 21.1 (19/20) | 20.9 (19/20) |
+| exacta 10°, 1000 pasos | 3/20 | 7/20 | 0.27 | 4.3 (4/20) | 10.0 (8/20) |
+| exacta 10°, 4000 pasos | **16/20** | 7/20 | 0.01 | 17.7 (16/20) | 10.0 (8/20) |
+| exacta 6°, presa 4° | **1/12** | 29/30 | 3e-8 | 5.7 (3/12) | 23.9 (30/30) |
+| exacta 6°, presa 16° | 12/12 | 29/30 | – | 32.7 (12/12) | 23.9 (30/30) |
+| exacta 10°, presa 4° | 0/12 | 7/20 | 0.03 | 0.9 (0/12) | 10.0 (8/20) |
+| exacta 10°, presa 16° | **12/12** | 7/20 | 5e-4 | 23.4 (12/12) | 10.0 (8/20) |
+
+Referencia: misma celda de `barrido_giro_info` (blanco libre, arranque central, 2000 pasos, presa a 8°). Valores p sin corregir por comparaciones múltiples.
+
+- **A1, blanco fijo: el enjambre no necesita que el depredador cambie de blanco.** Se mantiene en las seis celdas y a 10° aumenta: cambiar de blanco ayuda al depredador. Queda descartado el titular alterno "la confusión sobra porque el cambio de blanco la produce".
+- **A2, arranque uniforme: el enjambre se construye desde presas dispersas** (exacta 3, 6 y 24°, fija 24°). Queda descartado "el giro lento conserva la cohesión, pero no la construye". **Pero la frontera del exacto cerca de 10° era del arranque central:** a 24° pasa de 0/30 a 20/20 en la vara. A 57° es mixto (7/20, algo sobre el piso). El conteo con umbral 5 subestima con arranque uniforme: las densidades se amontonan entre 4 y 7 porque hay varios grupos y toma tiempo juntarse.
+- **A3, duración: partidas más largas dan más enjambre, no menos.** Es lo contrario de lo que predice "el enjambre aparece si el depredador alcanza a atacar pocas veces por partida". No se afirma "limitación de ataques" (regla decidida de antemano).
+- **Giro de la presa: importa el giro relativo.** A velocidad 3 y con presa a 4–16°, los conteos siguen el cociente Rp/Rq: 1.2 → 0/12; 2 → 1/12 y 1/30; 2.4 → 7/20; 3 → 18/20; 4 o más → casi todas. No es general: con 3°/3° (cociente 3) hay 2/20, y a otras velocidades tampoco se cumple.
+
+### El depredador exacto no sabe buscar (hallazgo nuevo, local)
+
+- **Qué hace al perder la presa:** su red no tiene memoria, y sin entrada gira siempre igual. En los tramos largos sin blanco avanza 42 de 300 posibles en 100 pasos (exacta 24° uniforme) y 17 (exacta 24° central); el fijo avanza 268.
+- **Consecuencia con arranque uniforme a 24°:** el 71 % de las partidas acaba con el depredador dando vueltas sin ver a nadie y unas 11 presas vivas. Con 6000 pasos en vez de 2000 las vivas apenas cambian (8.3 → 7.5); el fijo a 24° las acaba (5.8 → 0). A 3° y 6° eso casi no pasa en 2000 pasos (1 % y 5 %).
+- **Prueba causal** (12 semillas, 20 partidas; mismos depredadores, pero obligados a ir recto cuando no ven a nadie). Supervivientes de más por agruparse, con IC 95 % bootstrap:
+
+| depredador | normal | busca recto |
+|---|---|---|
+| exacta 3° central | +14.4 [10.7, 18.2] | +14.3 [11.9, 16.8] |
+| exacta 6° central | +15.0 [12.2, 18.0] | +23.9 [21.7, 26.1] |
+| exacta 8° central | +8.5 [6.1, 11.3] | +20.7 [17.5, 23.4] |
+| exacta 10° central | +5.1 [1.3, 9.5] | +16.7 [13.5, 19.8] |
+| exacta 24° central | 0.0 [−0.3, 0.3] | **+7.5 [6.0, 8.9]** |
+| exacta 57° central | +0.4 [0.0, 0.8] | **+4.4 [2.9, 5.8]** |
+| exacta 24° uniforme | +7.6 [5.1, 10.2] | +6.4 [5.3, 7.7] |
+| exacta 57° uniforme | +9.1 [6.9, 11.3] | +3.2 [2.3, 4.0] |
+
+- **Lectura:** dar vueltas mantiene al depredador ágil pegado al grupo único del arranque central, y lo acaba; con varios grupos, lo deja lejos de los demás. Si busca recto, agruparse paga con todos los giros probados. Puede explicar parte de la diferencia exacta/fija (frontera en 10° y en 36–45°).
+- **Lo que falta:** es una intervención sobre depredadores ya evolucionados, no evolución. Que agruparse pague no garantiza que evolucione (a fija 57° no evoluciona). Hay que evolucionar con búsqueda recta.
 
 **Prueba de cruce repetida con dos cambios** (local; mismas 51 presas y depredadores, 20 partidas; datos en `runs/mecanismo/2026-12-22/`). Supervivientes de más por agruparse; las presas se clasifican siempre con las partidas base:
 
@@ -343,7 +394,7 @@ Corchetes: IC de Wilson al 95 %. Medidas sobre el último 10 % de generaciones (
 | arranque uniforme | +11.0 | +14.3 | +10.7 | **+7.4** | **+8.7** | **+8.4** | **+8.6** | +10.4 | +16.7 | +8.6 | +4.1 | +2.1 | +0.8 | 0.0 |
 
 - **La protección no necesita que el depredador cambie de blanco mientras lo ve.** Con el blanco fijo se mantiene o crece, y la frontera apenas se mueve. Apoya la pasada de largo geométrica. Matiz: `pred_lock` suelta el blanco cuando sale del campo visual, así que tras pasarse de largo sí puede tomar otro. El registro `--ataques` no sirve con `pred_lock` (reconstruye el blanco como la presa más cercana).
-- **Con arranque uniforme, agruparse paga con cualquier giro del exacto (+7 a +11), también a 24° y 57°.** La frontera de lo que paga agruparse depende del arranque; con el fijo, no. Si la evolución lo confirma, la frontera del exacto cerca de 10° vale solo para el arranque central. Los depredadores evolucionaron con arranque central, así que podrían estar mal adaptados.
+- **Con arranque uniforme, agruparse paga con cualquier giro del exacto (+7 a +11), también a 24° y 57°.** La frontera de lo que paga agruparse depende del arranque; con el fijo, no. La evolución lo confirmó a 24° (ver arriba): la frontera del exacto cerca de 10° vale solo para el arranque central. Los depredadores evolucionaron con arranque central, así que podrían estar mal adaptados.
 
 **El cociente de radios de giro no ordena el mapa** (datos que ya existían, exacta sin confusión). Rp/Rq = (vp/ωp)/(vq/ωq):
 - con Rp/Rq = 4: 29/30 enjambres a velocidad 3 y 0/20 a velocidad 1.5;

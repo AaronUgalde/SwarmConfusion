@@ -1,6 +1,6 @@
 # Estado del proyecto y traspaso de contexto
 
-Actualizado el 2026-12-08. Este documento basta para retomar el proyecto en otro chat: léelo primero y después
+Actualizado el 2026-12-22. Este documento basta para retomar el proyecto en otro chat: léelo primero y después
 [RESULTADOS.md](RESULTADOS.md), [LITERATURA.md](LITERATURA.md) y el informe
 [reports/Maniobrabilidad del depredador y enjambres.md](reports/Maniobrabilidad%20del%20depredador%20y%20enjambres.md).
 
@@ -230,10 +230,14 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
 
 ## 9. Plan del paper 1 (en orden)
 
-0. **En curso (2026-12-22):** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), 412 corridas de los controles A1–A3 (`experiments/p1_*.json`): blanco fijo, arranque uniforme, duración de la partida y giro de la presa. Detalle, resultados locales y análisis de la métrica de Li en RESULTADOS.md, "Controles A1–A3 del paper 1". Lo que cambia para el paper:
-   - el control `pred_lock=1` en evaluación ya está hecho: la protección se mantiene;
-   - con arranque uniforme agruparse paga con cualquier giro del exacto: **la frontera de 10° puede depender del arranque central** (lo decide `p1_arranque_uniforme`);
-   - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad;
+0. **Controles A1–A3 terminados (2026-12-22):** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), 412/412 corridas (`experiments/p1_*.json`, `runs/p1_*`). Tabla y pruebas en RESULTADOS.md, "Controles A1–A3 del paper 1"; análisis en `scripts/controles_p1/`. Lo que cambia para el paper:
+   - **se sostiene:** hay enjambre sin confusión con blanco fijo y también desde presas dispersas;
+   - **no se sostiene:** la frontera del exacto en 10° es del arranque central (24° uniforme: 20/20 semillas forman grupos densos, frente a 0/30);
+   - **no afirmar "limitación de ataques":** con partidas más largas hay más enjambre;
+   - **mecanismo nuevo:** el depredador exacto no tiene memoria y da vueltas al perder la presa. Si se le obliga a buscar recto, agruparse paga con todos los giros (evaluación, no evolución);
+   - **siguiente, sin aprobar:** evolucionar con búsqueda recta (parámetro nuevo del motor, apagado por defecto), exacta sin confusión, arranque central y uniforme, giros alrededor y por encima de la frontera;
+   - **medir con la vara única** (presa sola, misma duración y arranque) al comparar arranques o duraciones; el umbral de 5 en la corrida no es comparable;
+   - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad; a velocidad 3 y presa a 4–16° sí lo ordena;
    - Li mide alineación y un agrupamiento leve (0.85 de la distancia al azar), no grupos densos; no contarlo como contradicción directa.
    - **ALIFE 2027:** envío del 18 de enero al **21 de febrero de 2027**, 8 páginas sin referencias, doble ciego, uso sustancial de IA declarado. La plantilla aún no sale (revisado el 2026-12-22 en alife.vscht.cz/call-papers).
 1. **Terminado en GitHub (2026-12-08), en `runs/` y en RESULTADOS.md:**
