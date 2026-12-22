@@ -39,8 +39,8 @@ build/olson --config configs/olson.cfg --gens 3 --pop 8 --seed 1 --out "$TMPDIR/
 **Estimación de tiempo:**
 
 - Un trabajo de 4 semillas, 1200 generaciones y población 60 tarda unas 2–2,5 h; el tiempo escala con las generaciones.
-- Hay **20 trabajos a la vez por cuenta**, compartidos con otras corridas en curso (`gh run list --workflow olson.yml --status in_progress`), y la cola no es FIFO entre corridas.
-- Tiempo total ≈ ⌈trabajos / 20⌉ × duración de un trabajo.
+- Hay **40 trabajos a la vez por cuenta** (GitHub Pro), compartidos con otras corridas en curso (`gh run list --workflow olson.yml --status in_progress`), y la cola no es FIFO entre corridas.
+- Tiempo total ≈ ⌈trabajos / 40⌉ × duración de un trabajo.
 - Arriba de ~320 min por etapa, el workflow encadena etapas solo, con checkpoint bit a bit.
 
 ## 3. Commit, push y lanzar

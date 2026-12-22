@@ -63,7 +63,7 @@ gh workflow run olson.yml -f designs=experiments/a.json -f seeds_per_job=4
 gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "resultados" trae todo
 ```
 
-- Cada trabajo tiene 4 núcleos y corre una condición × un bloque de semillas (`seeds_per_job=4` usa los 4 núcleos). Hay hasta **20 trabajos a la vez por cuenta** (no por repo: los forks no suman), y cada uno tiene un límite de **6 h** de ejecución (la cola no cuenta). Con GitHub Pro (gratis con el Student Developer Pack, que el usuario puede pedir con su credencial del IPN) serían 40.
+- Cada trabajo tiene 4 núcleos y corre una condición × un bloque de semillas (`seeds_per_job=4` usa los 4 núcleos). Hay hasta **40 trabajos a la vez por cuenta** con el GitHub Pro del usuario (comprobado el 2026-12-22; no por repo: los forks no suman), y cada uno tiene un límite de **6 h** de ejecución (la cola no cuenta).
 - Una corrida de 1200 generaciones con población 60 tarda ~2–2.5 h; un trabajo de 4 semillas, lo mismo.
 - **Corridas largas: etapas encadenadas.** `build/olson` guarda `checkpoint.bin` cada generación (escritura atómica) y con `--max-minutes 320` se pausa con código 3. Cada trabajo sube su parte (`part-<diseño>-<cond>-<semillas>`) aunque no haya terminado. El trabajo `summary` cuenta las corridas sin `done` y, si quedan y los trabajos no fallaron, relanza el workflow con `continue_run=<id>` y `stage+1` (tope de 30 etapas); cada trabajo de la etapa nueva baja su propia parte y retoma. El resultado es idéntico bit a bit al de una corrida sin cortes (probado con 25 pausas, con `kill -9` y con una cadena de 5 etapas en GitHub).
 - **Diseños ampliables:** `first_seed` agrega réplicas con el mismo `name` (los resultados caen en la misma carpeta). El resumen toma todas las carpetas `seedN`.
@@ -181,7 +181,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
 | Recurso | Capacidad | Mejor uso |
 |---|---|---|
 | Mac del usuario | 10 núcleos | pilotos, visor, `build/eval`; se duerme (usar `caffeinate -i`) |
-| GitHub Actions | 20 trabajos × 4 núcleos, 6 h por trabajo (encadenables) | barridos |
+| GitHub Actions | 40 trabajos × 4 núcleos, 6 h por trabajo (encadenables) | barridos |
 | `ssh huron@ia-lab.local` | Ryzen 5 3600X, 6 núcleos / 12 hilos, 15 GB, Ubuntu 26.04, `sudo` sin contraseña | **apagada**; solo respaldo |
 
 - **ia-lab:** g++ 15, clang 21, git y tmux; repo en `~/SwarmConfusion` (compilar con `make CXX=clang++`). Unos 2.75 s por generación con un hilo. Si `ia-lab.local` no resuelve, está apagada (IP local 192.168.0.44).
@@ -237,7 +237,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - **mecanismo nuevo:** el depredador exacto evolucionó para dar vueltas al perder la presa (su red sí tiene recurrencia); así reencuentra al grupo único y lo acaba;
    - **evolución con búsqueda recta terminada:** [51036979857](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51036979857), `p1_busqueda_recta` (`pred_search=1`), 200/200. **La frontera del exacto desaparece:** 20/20 enjambres sin confusión a 6, 10, 12, 24 y 57° con arranque central. El giro por sí solo no decide; decide si el depredador puede volver sobre el grupo tras atravesarlo;
    - **idea central propuesta (falta que el usuario la apruebe):** la confusión no es necesaria cuando al depredador le cuesta reencontrar al grupo; el giro rápido la vuelve necesaria solo si le permite volver sobre él;
-   - **en curso (2026-12-22 20:36 UTC, unas 2 h):** [51163496638](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51163496638), `p1_busqueda_recta_otros`, 80 corridas en 20 trabajos: búsqueda recta con fijo a 45/57° y retina a 6/24°, sin confusión, arranque central. Predicciones escritas antes en RESULTADOS.md;
+   - **en curso (2026-12-22 20:42 UTC, hasta 2 h):** [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636), `p1_busqueda_recta_otros`, 80 corridas en 40 trabajos (relanzada; la primera, 51163496638, se canceló a los 5 minutos): búsqueda recta con fijo a 45/57° y retina a 6/24°, sin confusión, arranque central. Predicciones escritas antes en RESULTADOS.md;
    - **medir con la vara única** (presa sola, misma duración y arranque) al comparar arranques o duraciones; el umbral de 5 en la corrida no es comparable;
    - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad; a velocidad 3 y presa a 4–16° sí lo ordena;
    - Li mide alineación y un agrupamiento leve (0.85 de la distancia al azar), no grupos densos; no contarlo como contradicción directa.

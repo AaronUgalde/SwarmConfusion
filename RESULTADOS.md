@@ -426,7 +426,7 @@ Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra re
 
 ### En curso: búsqueda recta con el fijo y la retina
 
-[51163496638](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51163496638) (`p1_busqueda_recta_otros`, 2026-12-22 20:36 UTC, 80 corridas, 20 réplicas, arranque central, sin confusión).
+[51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636) (`p1_busqueda_recta_otros`, 2026-12-22 20:42 UTC, 80 corridas, 20 réplicas, arranque central, sin confusión).
 
 **Predicciones escritas antes de ver los resultados,** a partir de la ventaja de agruparse ante depredadores ya evolucionados (12 semillas, 10 partidas en retina y 20 en fijo; `scripts/controles_p1/retina_busca.py` y `recta_evo.py`):
 
