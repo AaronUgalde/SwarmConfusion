@@ -230,6 +230,12 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
 
 ## 9. Plan del paper 1 (en orden)
 
+0. **En curso (2026-12-22):** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), 412 corridas de los controles A1–A3 (`experiments/p1_*.json`): blanco fijo, arranque uniforme, duración de la partida y giro de la presa. Detalle, resultados locales y análisis de la métrica de Li en RESULTADOS.md, "Controles A1–A3 del paper 1". Lo que cambia para el paper:
+   - el control `pred_lock=1` en evaluación ya está hecho: la protección se mantiene;
+   - con arranque uniforme agruparse paga con cualquier giro del exacto: **la frontera de 10° puede depender del arranque central** (lo decide `p1_arranque_uniforme`);
+   - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad;
+   - Li mide alineación y un agrupamiento leve (0.85 de la distancia al azar), no grupos densos; no contarlo como contradicción directa.
+   - **ALIFE 2027:** envío del 18 de enero al **21 de febrero de 2027**, 8 páginas sin referencias, doble ciego, uso sustancial de IA declarado. La plantilla aún no sale (revisado el 2026-12-22 en alife.vscht.cz/call-papers).
 1. **Terminado en GitHub (2026-12-08), en `runs/` y en RESULTADOS.md:**
    - `reconciliar_li` (47992722334, 240 semillas) y `frontera_larga` (47993320238, 21 semillas a 3000 generaciones). Resumen en la sección 5.
    - Ronda 2: `barrido_li`, `barrido_giro_info_mas` y `barrido_giro_info_frontera` (runs 47899183761, 47899192862 y 47899200334).

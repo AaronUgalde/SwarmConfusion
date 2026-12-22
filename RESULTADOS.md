@@ -326,6 +326,40 @@ Corchetes: IC de Wilson al 95 %. Medidas sobre el último 10 % de generaciones (
 **Tentativo:** que la pasada de largo venga del cambio de blanco dentro del grupo (falta un control con `pred_lock=1`), que el exacto aprendido recupere mejor la persecución (falta verlo en trayectorias del visor) y la interpretación de retina (los depredadores de retina son cerebros idiosincrásicos, uno por celda).
 - **Limitaciones:** agrupadas y dispersas son genomas distintos (también pueden diferir en cómo huyen); los umbrales de 10 y 30 del acercamiento son arbitrarios; se usó un solo depredador por celda (la mediana).
 
+## Controles A1–A3 del paper 1 y métrica de Li (2026-12-22)
+
+**En curso en GitHub:** [50996164905](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/50996164905), lanzada el 2026-12-22 a las 07:03 UTC, 103 trabajos, 412 corridas de 1200 generaciones, todas sin confusión salvo `retina_g06_con_unif`:
+- `p1_blanco_fijo` (120): `pred_lock=1`; exacta 3/6/8/10° y fija 24/36°.
+- `p1_arranque_uniforme` (140): `spawn_frac=1`; exacta 3/6/24/57°, fija 24/57° y retina 6° con confusión.
+- `p1_duracion_g06` (24) y `p1_duracion_frontera` (80): exacta 6/8/10° con partidas de 1000 y 4000 pasos (opción nueva `ticks` de `run_olson.py`).
+- `p1_giro_presa` (48): presa a 4° y 16° frente a exacta 6/10°.
+
+**Prueba de cruce repetida con dos cambios** (local; mismas 51 presas y depredadores, 20 partidas; datos en `runs/mecanismo/2026-12-22/`). Supervivientes de más por agruparse; las presas se clasifican siempre con las partidas base:
+
+| | exacta 3° | 6° | 8° | 10° | 12° | 24° | 57° | fija 3° | 6° | 12° | 24° | 36° | 45° | 57° |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | +18.4 | +8.7 | +2.5 | +0.1 | −0.3 | −0.3 | 0.0 | +19.8 | +25.4 | +17.7 | +10.3 | +3.6 | +0.5 | 0.0 |
+| blanco fijo | +17.6 | +15.0 | +9.4 | +1.1 | 0.0 | −0.6 | −0.8 | +19.7 | +29.9 | +23.9 | +15.4 | +5.6 | +1.2 | −0.3 |
+| arranque uniforme | +11.0 | +14.3 | +10.7 | **+7.4** | **+8.7** | **+8.4** | **+8.6** | +10.4 | +16.7 | +8.6 | +4.1 | +2.1 | +0.8 | 0.0 |
+
+- **La protección no necesita que el depredador cambie de blanco mientras lo ve.** Con el blanco fijo se mantiene o crece, y la frontera apenas se mueve. Apoya la pasada de largo geométrica. Matiz: `pred_lock` suelta el blanco cuando sale del campo visual, así que tras pasarse de largo sí puede tomar otro. El registro `--ataques` no sirve con `pred_lock` (reconstruye el blanco como la presa más cercana).
+- **Con arranque uniforme, agruparse paga con cualquier giro del exacto (+7 a +11), también a 24° y 57°.** La frontera de lo que paga agruparse depende del arranque; con el fijo, no. Si la evolución lo confirma, la frontera del exacto cerca de 10° vale solo para el arranque central. Los depredadores evolucionaron con arranque central, así que podrían estar mal adaptados.
+
+**El cociente de radios de giro no ordena el mapa** (datos que ya existían, exacta sin confusión). Rp/Rq = (vp/ωp)/(vq/ωq):
+- con Rp/Rq = 4: 29/30 enjambres a velocidad 3 y 0/20 a velocidad 1.5;
+- con Rp/Rq = 3: 18/20 con giros 8°/8° y 2/20 con 3°/3°;
+- con Rp/Rq = 5.3 y velocidad 2: 2/20.
+
+A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el mapa se reduce a ese cociente: la velocidad y el giro de la presa cuentan por separado.
+
+### Li et al. 2023: su "enjambre" no es el nuestro
+
+- **Su medida:** DoS = distancia media al vecino más cercano / √2·lado; DoA = |h_j + h_k|/2 con ese vecino. Entrena con 10 presas en un toro de 2 m. Al azar, DoS esperado = 0.5/√10/√2 = 22.4 %, justo su valor inicial (22 %). Termina en 19 %: **0.85 de la distancia al azar** (0.67 al final de un episodio). El DoA sube de 0.65 a 0.82 (azar: 0.64). O sea, alineación clara y agrupamiento leve.
+- **Con esa medida en nuestras presas** (arranque uniforme, 5 partidas, pasos 200–2000), NND/azar y DoA: 1:1 exacta 3° sin confusión 0.84 y 0.81; con giro simétrico 0.78 y 0.82; 3 depredadores 0.84 y 0.80; velocidad 1.5, 1.03 y 0.70; enjambre a velocidad 3, 0.17 y 0.72.
+- **Pero no es una reproducción de Li:** 40 cerebros casi al azar (mejor de 4, 1 generación) dan 0.73 y 0.76. Los clones con el mismo cerebro ya se alinean y se juntan algo sin evolucionar. A 1:1 no vemos evolución de ese orden.
+- **Lo que sí se puede decir:** el resultado de Li (alineación con agrupamiento leve) y el nuestro (grupos densos) no se contradicen directamente, porque miden cosas distintas.
+- **Diferencias sin probar, de más a menos prometedora:** (1) escala: cruzar su mundo toma ~40 pasos a velocidad máxima y el nuestro 512; en área por presa están ~33 veces más apretados; (2) su presa percibe el rumbo exacto de sus vecinas y la nuestra solo una retina binaria; (3) costo de girar (−0.1·|a_R|), que premia ir recto; (4) recompensa individual y presas que no mueren; (5) choques elásticos; (6) RL. Más presas por sí solo es poco probable: ellos entrenan con 10 y solo evalúan con 50.
+
 ## Paper 2: piloto de oclusión (`oclusion_piloto`, local, 2026-12-08)
 
 Presa `rays` (24 sectores en 180°, red recurrente de 8 ocultas, `prey_accel=0.05`) contra depredador fijo boids de 6°, sin confusión, arranque central; 2 réplicas × 400 generaciones por condición (`experiments/oclusion_piloto.json`, `runs/oclusion_piloto`, commit f0c1279). Condiciones: oclusión sí/no × la presa ve al depredador a 100 (normal) o a 25 (`_corto`, control positivo).
