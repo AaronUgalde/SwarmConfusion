@@ -513,9 +513,9 @@ A la retina, a diferencia de los otros, le resulta más fácil cazar presas agru
 - **Retina 24°:** ni el grupo más denso alcanza a la presa dispersa.
 - **Límites:** las presas intermedias vienen de otros experimentos y pueden diferir en más que la densidad. Que el valle *impida* evolucionar el enjambre es una hipótesis; la prueba directa sería arrancar la evolución desde presas ya agrupadas y ver si el enjambre se mantiene a 6° y se pierde a 24° (el motor aún no sabe arrancar desde genomas dados).
 
-### Sensor de sectores, intermedio entre la retina y el exacto: diseño y predicción (2026-12-22; en curso)
+### Sensor de sectores, intermedio entre la retina y el exacto: se cumplieron todas las predicciones (2026-12-23)
 
-**En curso:** [51212371653](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51212371653), `p1_sensor_sectores`, lanzada el 2026-12-23 a las 00:50 UTC; 160 corridas, 40 trabajos, ~2–2.5 h. La predicción de abajo se subió antes (commit 8e0ee86).
+**Terminado:** [51212371653](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51212371653), `p1_sensor_sectores`, 2026-12-23 00:50–02:53 UTC; 42/42 trabajos, 160/160 corridas completas. La predicción de abajo se subió antes de lanzar (commit 8e0ee86).
 
 **Pregunta:** ¿lo que hace el depredador al perder a las presas sigue decidiendo si hay enjambre cuando su información no es perfecta?
 
@@ -550,6 +550,27 @@ Sigue cazando bien a 12 y 24°. A 6° caza peor sin haber evolucionado con este 
 - **se mantiene** si se cumplen las dos predicciones de 24°;
 - **se mantiene en parte** si no se cumplen pero la diferencia va en el sentido predicho con p < 0.01 (Fisher, dos colas);
 - **desaparece** en otro caso, y la idea central sigue limitada a información exacta.
+
+**Resultado** (20 semillas por celda; vara en `runs/mecanismo/2026-12-22/vara_sectores.csv`; exacto y retina, de las secciones anteriores):
+
+| celda | vara única | en la corrida | ¿predicción? | exacto (vara) | retina (vara) |
+|---|---|---|---|---|---|
+| 6° sin confusión, evolucionada | 20/20 | 20/20 | sin predicción | 30/30 | 0/30 |
+| 6° sin confusión, recta | 20/20 | 20/20 | sí | 20/20 | 1/20 |
+| 12° sin confusión, evolucionada | 2/20 | 2/20 | sí | 3/30 | 0/12 |
+| 12° sin confusión, recta | 20/20 | 20/20 | sí | 20/20 | – |
+| **24° sin confusión, evolucionada** | **0/20** | 0/20 | sí | 0/30 | 0/12 |
+| **24° sin confusión, recta** | **20/20** | 20/20 | sí | 20/20 | 0/20 |
+| 6° con confusión | 20/20 | 20/20 | sí | 12/12 | 25/30 |
+| 24° con confusión | 20/20 | 20/20 | sí | 12/12 | 0/12 |
+
+Recta contra evolucionada (Fisher, dos colas): 24°, p = 1.5e-11; 12°, p = 3.4e-9. Con umbral 4 o 6 en vez de 5, ninguna celda cambia en más de una semilla.
+
+- **Regla de decisión: SE MANTIENE.** Con 15° de resolución, sin distancia ni número de presas, el resultado es el del exacto.
+- **También dan vueltas** (`scripts/controles_p1/sectores_evo.py`, 12 semillas × 10 partidas): sin presas a la vista avanzan 27 (12°) y 41 (24°) de 300 posibles en 100 pasos; el exacto, medido igual, 25 y 12. A 6° casi no hay tramos así de largos (1).
+- **Cambiar solo la búsqueda en los mismos genomas da lo mismo** (tres juegos de presas agrupadas): ventaja libre → recta en los que evolucionaron libres, 12°: −0.2 a +1.1 → +15.7 a +18.3; 24°: +0.7 a +1.2 → +9.3 a +14.2. Quitar la recta la baja en los 9 casos. Ante presas dispersas quedan ≤ 0.3 vivas a 12 y 24° con cualquiera de las dos. Esta medida se hizo después de ver el resultado y sin predicción.
+- **Qué dice de la retina:** la resolución angular y la falta de distancia no explican por qué la retina necesita la confusión. Quedan dos diferencias, sin separar: la retina enciende todos los sectores ocupados en vez de señalar a la presa más cercana, y recibe 12 bits en vez de seno y coseno.
+- **Límites:** solo arranque central; 6, 12 y 24°; el sensor sigue eligiendo por el depredador cuál es la presa más cercana.
 
 ### Li et al. 2023: su "enjambre" no es el nuestro
 
