@@ -20,7 +20,7 @@ dl = lambda v: (v + L / 2) % L - L / 2
 NARANJA, VIOLETA, TX, TX2 = "#f47230", "#6a4ce2", "#191919", "#666666"
 PW, GAP, X0, Y0, W = 158, 14, 1, 28, 504
 H = Y0 + PW + 16
-o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="{TX}">', f'<rect width="{W}" height="{H}" fill="#fff"/>']
+o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt" font-family="Times New Roman, Times, STIX Two Text, serif" font-size="9" fill="{TX}">', f'<rect width="{W}" height="{H}" fill="#fff"/>']
 T = lambda x, y, s, **k: o.append(f'<text x="{x:.1f}" y="{y:.1f}"' + "".join(f' {a.replace("_", "-")}="{b}"' for a, b in k.items()) + f'>{s}</text>')
 flecha = lambda x, y, h, c, r=5: o.append('<polygon points="' + " ".join(f"{x+r*q*math.cos(h+a):.1f},{y+r*q*math.sin(h+a):.1f}" for q, a in ((1.1, 0), (.8, 2.5), (.8, -2.5))) + f'" fill="{c}" stroke="#fff" stroke-width=".7"/>')
 z0 = next((float(r["x"]), float(r["y"])) for r in F if r["busqueda"] == "propia" and r["depredador"] == "1" and int(r["t"]) == T0)
@@ -31,7 +31,7 @@ def panel(i, n, c, l, tit, vista, zoom=False):
     C = lambda x, y: (x0 + PW / 2 + E * dl(x - vista[0]), Y0 + PW / 2 + E * dl(y - vista[1]))
     pres = lambda t: [C(float(r["x"]), float(r["y"])) for r in F if r["busqueda"] == n and r["depredador"] == "0" and int(r["t"]) == t]
     a, b = pres(T0), pres(T0 + D); m = 1.5 if zoom else 1
-    T(x0, 9, l, font_weight="bold", font_size=10); T(x0 + 12, 9, tit, font_weight="bold")
+    T(x0, 9, l, font_weight="bold", font_size=11); T(x0 + 12, 9, tit, font_weight="bold")
     T(x0 + 12, 20, "crosses mark captures" if zoom else f"{len(a)} prey alive, {len(b)} after 150 steps", fill=TX2)
     o.append(f'<clipPath id="p{i}"><rect x="{x0}" y="{Y0}" width="{PW}" height="{PW}"/></clipPath><rect x="{x0}" y="{Y0}" width="{PW}" height="{PW}" fill="#fafafa" stroke="#bbb" stroke-width=".6"/><g clip-path="url(#p{i})">')
     for x, y in a: o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.7*m}" fill="none" stroke="#a0a0a0" stroke-width=".7"/>')

@@ -37,7 +37,7 @@ PAN = [("A", "Exact information", "exacta", [CON, SIN]),
        ("C", "Exact information, no confusion", "exacta",
         [("_sin_recta", VIOLETA, "d", "", -5.2), ("_sin_unif", AQUA, "t", "4 2.5", 0), ("_sin", NARANJA, "s", "", 5.2)])]
 W, H, X0, PW, GAP, Y0, PH = 504, 200, 36, 144, 14, 54, 112
-o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="{TX}">',
+o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt" font-family="Times New Roman, Times, STIX Two Text, serif" font-size="9" fill="{TX}">',
      f'<rect width="{W}" height="{H}" fill="#fff"/>']
 T = lambda x, y, s, **k: o.append(f'<text x="{x:.1f}" y="{y:.1f}"' + "".join(f' {a.replace("_", "-")}="{b}"' for a, b in k.items()) + f'>{s}</text>')
 Y = lambda p: Y0 + PH * (1 - p)
@@ -57,13 +57,13 @@ def leyenda(x, y, color, m, guion, s):
 for i, (letra, tit, dep, ser) in enumerate(PAN):
     x0 = X0 + i * (PW + GAP)
     X = lambda g: x0 + 11 + (PW - 22) * G.index(g) / 6
-    T(x0, 11, letra, font_weight="bold", font_size=10); T(x0 + 12, 11, tit, font_weight="bold")
+    T(x0, 11, letra, font_weight="bold", font_size=11); T(x0 + 12, 11, tit, font_weight="bold")
     for p in (0, .25, .5, .75, 1):
         o.append(f'<line x1="{x0}" x2="{x0+PW}" y1="{Y(p):.1f}" y2="{Y(p):.1f}" stroke="{REJ if p else TX2}" stroke-width=".6"/>')
         if i == 0: T(x0 - 6, Y(p) + 2.8, f"{100*p:.0f}", text_anchor="end", fill=TX2)
     for g in G:
         o.append(f'<line x1="{X(g):.1f}" x2="{X(g):.1f}" y1="{Y(0):.1f}" y2="{Y(0)+3:.1f}" stroke="{TX2}" stroke-width=".6"/>')
-        T(X(g), Y(0) + 12, int(g), text_anchor="middle", fill=TX2, font_size=7.5)
+        T(X(g), Y(0) + 12, int(g), text_anchor="middle", fill=TX2, font_size=8.5)
     for suf, col, m, gu, dx in ser:
         pts = []
         for g in G:
@@ -73,7 +73,7 @@ for i, (letra, tit, dep, ser) in enumerate(PAN):
             o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(a):.1f}" y2="{Y(b):.1f}" stroke="{col}" stroke-width="1" opacity=".55"/>')
         o.append('<polyline fill="none" points="' + " ".join(f"{x:.1f},{Y(p):.1f}" for x, p, *_ in pts) + f'" stroke="{col}" stroke-width="1.6" stroke-dasharray="{gu}"/>')
         for x, p, *_ in pts: marca(m, x, Y(p), col)
-T(0, 0, "Seeds evolving swarms (%)", transform=f"translate(12 {Y0+PH/2}) rotate(-90)", text_anchor="middle")
+T(0, 0, "Runs evolving swarms (%)", transform=f"translate(12 {Y0+PH/2}) rotate(-90)", text_anchor="middle")
 T(X0 + 1.5 * PW + GAP, H - 6, "Predator maximum turn per step (degrees; tested values, evenly spaced)", text_anchor="middle")
 for i in (0, 1):
     x = X0 + i * (PW + GAP)
