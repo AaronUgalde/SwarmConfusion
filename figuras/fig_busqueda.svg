@@ -14,22 +14,22 @@
 <text x="29.0" y="80.1" text-anchor="end" fill="#666666">20</text>
 <line x1="34" x2="132" y1="44.0" y2="44.0" stroke="#e4e4e4" stroke-width=".6"/>
 <text x="29.0" y="46.8" text-anchor="end" fill="#666666">30</text>
-<line x1="44.0" x2="44.0" y1="66.6" y2="55.7" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="63.5" x2="63.5" y1="86.7" y2="74.6" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="83.0" x2="83.0" y1="93.1" y2="83.0" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="102.5" x2="102.5" y1="109.2" y2="95.7" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="122.0" x2="122.0" y1="127.3" y2="116.7" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="44.0" x2="44.0" y1="66.3" y2="57.2" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="63.5" x2="63.5" y1="85.9" y2="76.8" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="83.0" x2="83.0" y1="90.0" y2="84.6" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="102.5" x2="102.5" y1="106.3" y2="100.7" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="122.0" x2="122.0" y1="126.6" y2="118.2" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
 <polyline fill="none" points="44.0,61.5 63.5,81.2 83.0,87.4 102.5,103.6 122.0,122.6" stroke="#6a4ce2" stroke-width="1.6"/>
 <polygon points="44.0,57.4 47.7,61.5 44.0,65.6 40.3,61.5" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="63.5,77.1 67.2,81.2 63.5,85.3 59.8,81.2" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="83.0,83.3 86.7,87.4 83.0,91.5 79.3,87.4" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="102.5,99.5 106.2,103.6 102.5,107.7 98.8,103.6" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="122.0,118.5 125.7,122.6 122.0,126.7 118.3,122.6" fill="#6a4ce2" stroke="#fff"/>
-<line x1="44.0" x2="44.0" y1="121.1" y2="103.8" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="63.5" x2="63.5" y1="136.3" y2="128.3" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="83.0" x2="83.0" y1="145.0" y2="143.8" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="102.5" x2="102.5" y1="145.0" y2="144.3" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="122.0" x2="122.0" y1="144.6" y2="144.3" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="44.0" x2="44.0" y1="119.6" y2="109.3" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="63.5" x2="63.5" y1="142.5" y2="119.8" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="83.0" x2="83.0" y1="145.2" y2="143.4" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="102.5" x2="102.5" y1="145.6" y2="144.1" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="122.0" x2="122.0" y1="145.3" y2="143.5" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
 <polyline fill="none" points="44.0,114.3 63.5,132.6 83.0,144.4 102.5,144.8 122.0,144.4" stroke="#f47230" stroke-width="1.6"/>
 <rect x="41.1" y="111.4" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
 <rect x="60.6" y="129.7" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
@@ -47,28 +47,28 @@
 <line x1="144" x2="242" y1="110.7" y2="110.7" stroke="#e4e4e4" stroke-width=".6"/>
 <line x1="144" x2="242" y1="77.3" y2="77.3" stroke="#e4e4e4" stroke-width=".6"/>
 <line x1="144" x2="242" y1="44.0" y2="44.0" stroke="#e4e4e4" stroke-width=".6"/>
-<line x1="154.0" x2="154.0" y1="70.0" y2="60.3" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="173.5" x2="173.5" y1="85.6" y2="77.8" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="193.0" x2="193.0" y1="92.8" y2="81.3" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="212.5" x2="212.5" y1="109.8" y2="96.8" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
-<line x1="232.0" x2="232.0" y1="129.5" y2="124.1" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="154.0" x2="154.0" y1="70.0" y2="62.0" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="173.5" x2="173.5" y1="85.9" y2="78.6" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="193.0" x2="193.0" y1="92.6" y2="81.8" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="212.5" x2="212.5" y1="107.2" y2="99.3" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
+<line x1="232.0" x2="232.0" y1="129.4" y2="125.2" stroke="#6a4ce2" stroke-width="1.2" opacity=".6"/>
 <polyline fill="none" points="154.0,65.7 173.5,82.1 193.0,87.0 212.5,103.3 232.0,127.4" stroke="#6a4ce2" stroke-width="1.6"/>
 <polygon points="154.0,61.6 157.7,65.7 154.0,69.8 150.3,65.7" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="173.5,78.0 177.2,82.1 173.5,86.2 169.8,82.1" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="193.0,82.9 196.7,87.0 193.0,91.1 189.3,87.0" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="212.5,99.2 216.2,103.3 212.5,107.4 208.8,103.3" fill="#6a4ce2" stroke="#fff"/>
 <polygon points="232.0,123.3 235.7,127.4 232.0,131.5 228.3,127.4" fill="#6a4ce2" stroke="#fff"/>
-<line x1="154.0" x2="154.0" y1="119.7" y2="101.3" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="173.5" x2="173.5" y1="144.6" y2="139.7" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="193.0" x2="193.0" y1="139.1" y2="135.6" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="212.5" x2="212.5" y1="141.9" y2="138.5" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<line x1="232.0" x2="232.0" y1="145.4" y2="144.4" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
-<polyline fill="none" points="154.0,113.0 173.5,142.9 193.0,137.6 212.5,140.6 232.0,144.8" stroke="#f47230" stroke-width="1.6"/>
+<line x1="154.0" x2="154.0" y1="123.2" y2="101.6" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="173.5" x2="173.5" y1="145.2" y2="140.8" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="193.0" x2="193.0" y1="144.5" y2="126.4" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="212.5" x2="212.5" y1="144.9" y2="134.6" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<line x1="232.0" x2="232.0" y1="145.4" y2="144.0" stroke="#f47230" stroke-width="1.2" opacity=".6"/>
+<polyline fill="none" points="154.0,113.0 173.5,142.9 193.0,137.6 212.5,140.6 232.0,144.7" stroke="#f47230" stroke-width="1.6"/>
 <rect x="151.1" y="110.1" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
 <rect x="170.6" y="140.0" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
 <rect x="190.1" y="134.7" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
 <rect x="209.6" y="137.7" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
-<rect x="229.1" y="141.9" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
+<rect x="229.1" y="141.8" width="5.8" height="5.8" fill="#f47230" stroke="#fff"/>
 <text x="154.0" y="156.0" text-anchor="middle" fill="#666666" font-size="8.5">6</text>
 <text x="173.5" y="156.0" text-anchor="middle" fill="#666666" font-size="8.5">10</text>
 <text x="193.0" y="156.0" text-anchor="middle" fill="#666666" font-size="8.5">12</text>

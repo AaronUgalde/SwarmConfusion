@@ -68,10 +68,16 @@ for i, (letra, tit, dep, ser) in enumerate(PAN):
         pts = []
         for g in G:
             v = D.get(f"{dep}_g{g}{suf}")
-            if v: k = sum(z >= 5 for z in v); pts.append((X(g) + dx, k / len(v), *wilson(k, len(v))))
+            pts.append((X(g) + dx, sum(z >= 5 for z in v) / len(v), *wilson(sum(z >= 5 for z in v), len(v))) if v else None)
+        tramos = [[]]                             # la línea se corta donde falta un giro: no se dibuja lo que no se midió
+        for q in pts:
+            if q: tramos[-1].append(q)
+            else: tramos.append([])
+        pts = [q for q in pts if q]
         for x, p, a, b in pts:
             o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(a):.1f}" y2="{Y(b):.1f}" stroke="{col}" stroke-width="1" opacity=".55"/>')
-        o.append('<polyline fill="none" points="' + " ".join(f"{x:.1f},{Y(p):.1f}" for x, p, *_ in pts) + f'" stroke="{col}" stroke-width="1.6" stroke-dasharray="{gu}"/>')
+        for q in tramos:
+            if len(q) > 1: o.append('<polyline fill="none" points="' + " ".join(f"{x:.1f},{Y(p):.1f}" for x, p, *_ in q) + f'" stroke="{col}" stroke-width="1.6" stroke-dasharray="{gu}"/>')
         for x, p, *_ in pts: marca(m, x, Y(p), col)
 T(0, 0, "Runs evolving swarms (%)", transform=f"translate(12 {Y0+PH/2}) rotate(-90)", text_anchor="middle")
 T(X0 + 1.5 * PW + GAP, H - 6, "Predator maximum turn per step (degrees; tested values, evenly spaced)", text_anchor="middle")

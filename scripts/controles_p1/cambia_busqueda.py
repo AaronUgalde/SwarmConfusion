@@ -1,5 +1,5 @@
 """Cambia solo la búsqueda (pred_search) en depredadores ya evolucionados y mide la ventaja de agruparse. Solo evaluación.
-uso: python3 scripts/controles_p1/cambia_busqueda.py <binario reencuentro> <salida.csv>"""
+uso: python3 scripts/controles_p1/cambia_busqueda.py <binario reencuentro> <salida.csv> [<por_depredador.csv>]"""
 import csv, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 B, Q = "runs/barrido_giro_info/", "runs/p1_busqueda_recta/"
@@ -13,6 +13,11 @@ def f(j):
 K = [(g, o, (B + f"exacta_g{g}_sin") if o == "libre" else (Q + f"exacta_g{g}_sin_recta")) for o in ("libre", "recta") for g in ("06", "10", "12", "24", "57")]
 J = [(c, ps, q, s) for _, _, c in K for ps in "01" for q in AG + DI for s in S]
 with ThreadPoolExecutor(8) as ex: R = dict(zip(J, ex.map(f, J)))
+if len(sys.argv) > 3:                      # ventaja media sobre los tres juegos de presas, un renglón por depredador
+    with open(sys.argv[3], "w", newline="") as h:
+        w = csv.writer(h); w.writerow("evoluciono giro depredador ventaja_libre ventaja_recta".split())
+        for g, o, c in K:
+            for s in S: w.writerow([o, g, s] + [round(sum(R[c, ps, a, s] for a in AG) / 3 - sum(R[c, ps, q, s] for q in DI) / 2, 3) for ps in "01"])
 random.seed(1); m = lambda v: sum(v) / len(v)
 with open(sys.argv[2], "w", newline="") as h:
     w = csv.writer(h); w.writerow("evoluciono giro presas dispersas_libre dispersas_recta ventaja_libre ventaja_recta cambio ic_bajo ic_alto".split())

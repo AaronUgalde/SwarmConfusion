@@ -477,6 +477,26 @@ Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/me
 - **No revive "la rapidez decide":** vale para esta celda. Como regla general entre celdas, la rapidez falló.
 - **Figuras nuevas:** `figuras/fig_trayectorias.*` (caso mediano: semilla 7, partida 8, elegido con la regla escrita en el script antes de ver dibujos) y `figuras/fig_sensores.*` (esquema de los tres sensores, posiciones ilustrativas). Scripts en `scripts/figuras/`.
 
+### Lesiones en los cerebros (2026-12-22)
+
+Solo evaluación, protocolo escrito antes de medir. `scripts/controles_p1/lesion.{cpp,py}`, datos en `runs/mecanismo/2026-12-22/lesion_{pred,lado,presa}.csv`, figura `figuras/fig_lesiones.*`. Exacto sin confusión, arranque central, búsqueda libre; 92 depredadores, 88 daban vueltas.
+
+**1. Lesión que endereza** (1 a 3 conexiones apagadas; se elige por el avance a ciegas y por seguir cazando presas dispersas, sin mirar la ventaja de agruparse; se confirma en partidas nuevas):
+
+| giro | enderezados / daban vueltas | con 1 conexión | cambio en la ventaja (IC 95 %) | control | regla recta |
+|---|---|---|---|---|---|
+| 10° | 13 / 18 | 4 | **+18.0** (15.9 a 19.6) | −0.3 | +18.1 |
+| 12° | 23 / 29 | 13 | **+15.5** (14.0 a 17.0) | +0.1 | +17.0 |
+| 24° | 22 / 30 | 7 | **+8.0** (5.8 a 10.1) | +0.2 | +12.4 |
+| 57° | 7 / 11 | 1 | +2.5 (0.9 a 4.8) | 0.0 | +6.5 |
+
+- **Predicción (≥ +4 en cada giro): se cumple a 10, 12 y 24° y falla a 57°.** Control (< +2): se cumple en los cuatro.
+- **Qué aporta:** el cambio de búsqueda puede salir del propio cerebro, no solo de una regla impuesta. No muestra que evolucione el enjambre contra estos depredadores.
+
+**2. La vuelta no depende de memoria.** Sin conexiones recurrentes, 89 de 92 siguen avanzando < 100 (predicho ≥ 75 %). Giran casi siempre al mismo lado (mediana 99 % de las pérdidas a 10 y 12°, 91 % a 24°, 74 % a 57°) y no hacia donde vieron la última presa (39–60 %, como el azar).
+
+**3. Presas.** Sin ver a sus compañeras, 35 de 36 presas agrupadas pasan a 0 de 36 en la vara (densidad 29.4 → 1.3). Sin ver al depredador casi no cambia cuántas sobreviven a uno recto (12.3 → 12.0): el enjambre protege sin reaccionar a él.
+
 ### ¿Dan vueltas en todo el mapa, o solo a 24°? (2026-12-22)
 
 Comprobación tras una crítica de la cuarta evaluación. Solo evaluación, `vueltas_mapa.py` y `vueltas_ciego.py` (en `scripts/controles_p1/`), exacto sin confusión, arranque central, contra las mismas presas agrupadas (exacta 57° recta).

@@ -1,14 +1,16 @@
 """Figura del mecanismo del paper 1: ventaja de agruparse en los mismos depredadores, con búsqueda evolucionada o recta.
 uso: python3 scripts/figuras/fig_busqueda.py [--datos]   (desde la raíz del repo)
-  --datos rehace figuras/fig_busqueda.csv desde runs/mecanismo/2026-12-22/cambia_busqueda.csv (no está en git).
-Punto = media de los 3 juegos de presas agrupadas; barra = mínimo y máximo de los 3. Rótulos en inglés, para el paper."""
-import csv, shutil, subprocess, sys, collections
+  --datos rehace figuras/fig_busqueda.csv desde runs/mecanismo/2026-12-22/cambia_por_depredador.csv (no está en git; lo escribe cambia_busqueda.py).
+Punto = media de 12 depredadores (cada uno, promedio de 3 juegos de presas agrupadas); barra = IC 95 % por remuestreo de los depredadores. Rótulos en inglés, para el paper."""
+import csv, random, shutil, subprocess, sys, collections
 CSV = "figuras/fig_busqueda.csv"
 if "--datos" in sys.argv:
-    shutil.copy("runs/mecanismo/2026-12-22/cambia_busqueda.csv", CSV)
+    shutil.copy("runs/mecanismo/2026-12-22/cambia_por_depredador.csv", CSV)
 D = collections.defaultdict(list)
 for r in csv.DictReader(open(CSV)):
     for b in ("libre", "recta"): D[r["evoluciono"], r["giro"], b].append(float(r["ventaja_" + b]))
+random.seed(1)
+def ic(v): b = sorted(sum(random.choices(v, k=len(v))) / len(v) for _ in range(4000)); return b[100], b[3899]
 NARANJA, VIOLETA, TX, TX2, REJ = "#f47230", "#6a4ce2", "#191919", "#666666", "#e4e4e4"
 G = ["06", "10", "12", "24", "57"]
 W, H, X0, PW, GAP, Y0, PH, MX = 246, 178, 34, 98, 12, 44, 100, 30
@@ -28,7 +30,7 @@ for i, (ev, l, t) in enumerate((("libre", "A", "Evolved: free search"), ("recta"
         o.append(f'<line x1="{x0}" x2="{x0+PW}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{REJ if v else TX2}" stroke-width=".6"/>')
         if i == 0: T(x0 - 5, Y(v) + 2.8, v, text_anchor="end", fill=TX2)
     for b, c, dx in (("recta", VIOLETA, 0), ("libre", NARANJA, 0)):
-        p = [(X(g) + dx, sum(D[ev, g, b]) / 3, min(D[ev, g, b]), max(D[ev, g, b])) for g in G]
+        p = [(X(g) + dx, sum(D[ev, g, b]) / len(D[ev, g, b]), *ic(D[ev, g, b])) for g in G]
         for x, m, a, z in p: o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(a):.1f}" y2="{Y(z):.1f}" stroke="{c}" stroke-width="1.2" opacity=".6"/>')
         o.append('<polyline fill="none" points="' + " ".join(f"{x:.1f},{Y(m):.1f}" for x, m, *_ in p) + f'" stroke="{c}" stroke-width="1.6"/>')
         for x, m, *_ in p: marca(b, x, Y(m))
