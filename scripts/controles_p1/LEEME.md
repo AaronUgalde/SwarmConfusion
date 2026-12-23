@@ -13,4 +13,5 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `ventaja.py`: vivas agrupadas menos dispersas contra los depredadores de 57 celdas (usa el binario de `reencuentro.cpp`; 73 s).
 - `sectores.py`: pone el sensor de sectores (`pred_sect`) a exactos ya evolucionados y mide si cazan y si agruparse paga (binario de `reencuentro.cpp`; 21 s).
 - `sectores_evo.py`: en los que evolucionaron con ese sensor, desplazamiento sin presas a la vista y cambio de búsqueda (binarios de `busqueda.cpp` y `reencuentro.cpp`; 23 s).
+- `trayectoria.cpp`, `trayectoria.py`: bifurcan la misma partida cuando el depredador pierde de vista al grupo (su búsqueda o recta) y eligen el caso mediano para la figura.
 - `cambia_busqueda.py`: cambia solo `pred_search` en depredadores ya evolucionados y mide la ventaja de agruparse (usa el binario de `reencuentro.cpp`; 58 s).

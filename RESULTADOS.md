@@ -464,6 +464,19 @@ Solo evaluación, `scripts/controles_p1/cambia_busqueda.py`. Mismos genomas del 
 - **No caza peor a presas dispersas:** a 10–57° quedan 0.0–0.5 vivas con cualquiera de las dos búsquedas.
 - **Límites:** ya había visto una versión anterior de "poner" (`recta.py`); lo nuevo es "quitar", los tres juegos de presas y las dispersas. En los que evolucionaron con búsqueda recta, la conducta libre nunca estuvo bajo selección. Mide lo que paga agruparse, no la evolución.
 
+### Qué pasa justo después de perder al grupo: la misma partida, bifurcada (2026-12-23)
+
+Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/mecanismo/2026-12-22/trayectoria.csv`. 30 depredadores (exacta 24° sin confusión, arranque central) × 10 partidas contra presas agrupadas (exacta 57° recta). En el primer paso sin presas a la vista tras alguna captura, la misma partida sigue de dos formas durante 150 pasos.
+
+| mediana | su búsqueda | recta |
+|---|---|---|
+| pasos hasta volver a ver una presa | 3 | 64 (34 de 300 no vuelven a verla en 150 pasos) |
+| capturas en 150 pasos | 11 | 1 |
+
+- **Su búsqueda captura más en 283 de 300 partidas** y lo mismo en 17; en promedio, en los 30 depredadores. Las 300 partidas no son independientes (30 depredadores).
+- **No revive "la rapidez decide":** vale para esta celda. Como regla general entre celdas, la rapidez falló.
+- **Figuras nuevas:** `figuras/fig_trayectorias.*` (caso mediano: semilla 7, partida 8, elegido con la regla escrita en el script antes de ver dibujos) y `figuras/fig_sensores.*` (esquema de los tres sensores, posiciones ilustrativas). Scripts en `scripts/figuras/`.
+
 ### Figura principal del paper 1 (2026-12-22)
 
 `figuras/fig_mapa.svg` (también `.pdf` y `.png`), hecha con `scripts/figuras/fig_mapa.py` desde `figuras/fig_mapa.csv` (una fila por semilla). A: exacto con y sin confusión; B: retina con y sin confusión; C: exacto sin confusión, según búsqueda y arranque.

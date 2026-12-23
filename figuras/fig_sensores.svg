@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 138" width="504pt" height="138pt" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#191919">
+<rect width="504" height="138" fill="#fff"/>
+<text x="2.0" y="11.0" font-weight="bold" font-size="10">A</text>
+<text x="14.0" y="11.0" font-weight="bold">Exact information</text>
+<path d="M6.0 104A74 74 0 0 1 154.0 104Z" fill="none" stroke="#666666" stroke-width=".8"/>
+<line x1="80.0" y1="104" x2="65.6" y2="68.3" stroke="#257de0" stroke-width="1.8"/>
+<circle cx="33.3" cy="67.6" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="65.6" cy="68.3" r="2.6" fill="#191919" stroke="#191919" stroke-width="1"/>
+<circle cx="62.2" cy="49.1" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="72.4" cy="55.8" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="89.1" cy="39.5" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="112.8" cy="62.0" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="125.4" cy="55.3" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<polygon points="80.0,97 85.0,109 75.0,109" fill="#191919" stroke="#fff" stroke-width=".8"/>
+<text x="80.0" y="120.0" text-anchor="middle" fill="#666666">exact direction and distance, number seen</text>
+<text x="174.0" y="11.0" font-weight="bold" font-size="10">B</text>
+<text x="186.0" y="11.0" font-weight="bold">Sector sensor</text>
+<path d="M252.0 104L215.0 39.9A74 74 0 0 1 232.8 32.5Z" fill="#257de0" opacity=".28"/>
+<line x1="252.0" y1="104" x2="180.5" y2="84.8" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="187.9" y2="67.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="199.7" y2="51.7" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="215.0" y2="39.9" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="232.8" y2="32.5" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="252.0" y2="30.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="271.2" y2="32.5" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="289.0" y2="39.9" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="304.3" y2="51.7" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="316.1" y2="67.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="252.0" y1="104" x2="323.5" y2="84.8" stroke="#c8c8c8" stroke-width=".6"/>
+<path d="M178.0 104A74 74 0 0 1 326.0 104Z" fill="none" stroke="#666666" stroke-width=".8"/>
+<circle cx="205.3" cy="67.6" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="237.6" cy="68.3" r="2.6" fill="#191919" stroke="#191919" stroke-width="1"/>
+<circle cx="234.2" cy="49.1" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="244.4" cy="55.8" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="261.1" cy="39.5" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="284.8" cy="62.0" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="297.4" cy="55.3" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<polygon points="252.0,97 257.0,109 247.0,109" fill="#191919" stroke="#fff" stroke-width=".8"/>
+<text x="252.0" y="120.0" text-anchor="middle" fill="#666666">sector of the nearest prey only</text>
+<text x="346.0" y="11.0" font-weight="bold" font-size="10">C</text>
+<text x="358.0" y="11.0" font-weight="bold">Binary retina (Olson et al.)</text>
+<path d="M424.0 104L359.9 67.0A74 74 0 0 1 371.7 51.7Z" fill="#257de0" opacity=".28"/>
+<path d="M424.0 104L387.0 39.9A74 74 0 0 1 404.8 32.5Z" fill="#257de0" opacity=".28"/>
+<path d="M424.0 104L404.8 32.5A74 74 0 0 1 424.0 30.0Z" fill="#257de0" opacity=".28"/>
+<path d="M424.0 104L424.0 30.0A74 74 0 0 1 443.2 32.5Z" fill="#257de0" opacity=".28"/>
+<path d="M424.0 104L461.0 39.9A74 74 0 0 1 476.3 51.7Z" fill="#257de0" opacity=".28"/>
+<line x1="424.0" y1="104" x2="352.5" y2="84.8" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="359.9" y2="67.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="371.7" y2="51.7" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="387.0" y2="39.9" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="404.8" y2="32.5" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="424.0" y2="30.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="443.2" y2="32.5" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="461.0" y2="39.9" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="476.3" y2="51.7" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="488.1" y2="67.0" stroke="#c8c8c8" stroke-width=".6"/>
+<line x1="424.0" y1="104" x2="495.5" y2="84.8" stroke="#c8c8c8" stroke-width=".6"/>
+<path d="M350.0 104A74 74 0 0 1 498.0 104Z" fill="none" stroke="#666666" stroke-width=".8"/>
+<circle cx="377.3" cy="67.6" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="409.6" cy="68.3" r="2.6" fill="#191919" stroke="#191919" stroke-width="1"/>
+<circle cx="406.2" cy="49.1" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="416.4" cy="55.8" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="433.1" cy="39.5" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="456.8" cy="62.0" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<circle cx="469.4" cy="55.3" r="2.6" fill="#fff" stroke="#191919" stroke-width="1"/>
+<polygon points="424.0,97 429.0,109 419.0,109" fill="#191919" stroke="#fff" stroke-width=".8"/>
+<text x="424.0" y="120.0" text-anchor="middle" fill="#666666">every sector that contains prey</text>
+<circle cx="160.0" cy="133.4" r="2.6"/>
+<text x="166.0" y="136.0">nearest visible prey</text>
+<circle cx="266.0" cy="133.4" r="2.6" fill="#fff" stroke="#191919"/>
+<text x="272.0" y="136.0">other visible prey</text>
+</svg>
