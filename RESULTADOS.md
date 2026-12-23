@@ -527,6 +527,24 @@ Predicción escrita antes de lanzar (vara única, densidad final ≥ 5; piso del
   - Las dos retinas dan vueltas; lo que cambia es que la normal caza mal a las presas dispersas. Dispersarse ya defiende, y a 24° agruparse sale peor incluso con búsqueda recta.
 - **Límites:** solo 6 y 24°, arranque central y sin confusión; la presa señalada es siempre la más cercana, no se probó otra elección.
 
+### Dar vueltas no es una adaptación: es lo que hace una red mutada sin nada a la vista (2026-12-23)
+
+Solo evaluación, `scripts/controles_p1/nulo.{cpp,py}` (13 s), datos en `runs/mecanismo/2026-12-22/nulo.csv`. Depredador exacto sin vista desde el inicio; dan vueltas si avanzan < 100 de 300 en 100 pasos. Regla escrita antes: si los controles quedan a < 15 puntos de los evolucionados, no se dice que "evolucionan para dar vueltas".
+
+| giro | evolucionados libres | evolucionados con búsqueda recta (conducta ciega sin selección) | 1200 mutaciones sin selección (n = 200) | red al azar inicial (n = 200) |
+|---|---|---|---|---|
+| 3° | 70 % | 45 % | 64 % | 0 % |
+| 6° | 97 % | 85 % | 80 % | 8 % |
+| 8° | 100 % | 70 % | 86 % | 10 % |
+| 10° | 90 % | 100 % | 88 % | 14 % |
+| 12° | 97 % | 85 % | 90 % | 14 % |
+| 24° | 100 % | 85 % | 94 % | 20 % |
+| 57° | 92 % | 95 % | 96 % | 24 % |
+
+- **Se retira "evolucionan para dar vueltas" como estrategia seleccionada.** Frente a la deriva, solo 6° pasa de 15 puntos (17). Puede haber algo de selección, pero no está demostrada.
+- **La intervención sigue en pie:** quitar las vueltas lleva de 0/30 a 20/20 a 24°, vengan de donde vengan. La idea central habla de lo que *hace* el depredador, no de por qué.
+- **Presas dispersas:** con búsqueda propia y recta quedan casi las mismas vivas en cada décimo de partida (10–57°, diferencia ≤ 0.6 de 50), así que "cazan igual" no es solo que al final casi no queden.
+
 ### Lesiones en los cerebros (2026-12-22)
 
 Solo evaluación, protocolo escrito antes de medir. `scripts/controles_p1/lesion.{cpp,py}`, datos en `runs/mecanismo/2026-12-22/lesion_{pred,lado,presa}.csv`, figura `figuras/fig_lesiones.*`. Exacto sin confusión, arranque central, búsqueda libre; 92 depredadores, 88 daban vueltas.

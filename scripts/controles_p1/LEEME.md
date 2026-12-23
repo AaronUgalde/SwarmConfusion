@@ -18,3 +18,4 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `lesion.cpp`, `lesion.py`: lesiones en los cerebros (conexiones que enderezan la búsqueda, memoria, entradas de la presa).
 - `cambia_busqueda.py`: cambia solo `pred_search` en depredadores ya evolucionados y mide la ventaja de agruparse (usa el binario de `reencuentro.cpp`; 58 s).
 - `retina_una.py`: retina que señala a una sola presa frente a la normal: vueltas a ciegas y ventaja de agruparse al cambiar la búsqueda (31 s).
+- `nulo.cpp`, `nulo.py`: control de si dar vueltas es adaptación (redes al azar, deriva sin selección) y presas dispersas vivas en el tiempo.
