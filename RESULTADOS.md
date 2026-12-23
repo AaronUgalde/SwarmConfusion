@@ -479,6 +479,8 @@ Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/me
 
 ### En curso: retina que señala a una sola presa, y los giros que faltaban en la figura 2C (lanzado 2026-12-22)
 
+**Corrida:** [51240800305](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51240800305), lanzada 2026-12-23 03:46 UTC, 36 trabajos de 5 semillas en una sola tanda, 180 corridas. Fin estimado: ~06:30 UTC. Las predicciones se subieron antes de lanzar (commit cd45778).
+
 **1. `p1_retina_una` (80 corridas).** ¿La retina falla sin confusión porque no señala a una presa, o por su formato de 12 bits? Los tres evaluadores del borrador lo señalaron. Parámetro nuevo `pred_retina=2` (regresión 11/11): misma retina, red y 12 bits, pero solo se enciende el sector de la presa visible más cercana. Comprobado contra un cálculo independiente: 0 diferencias en 10 000 pasos. Exacto lo mismo que `retina_*` en lo demás. Arranque central, sin confusión, 6 y 24°, búsqueda evolucionada y recta, 20 semillas.
 
 Predicción escrita antes de lanzar (vara única, densidad final ≥ 5; piso del azar 3/20):
