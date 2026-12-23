@@ -513,7 +513,9 @@ A la retina, a diferencia de los otros, le resulta más fácil cazar presas agru
 - **Retina 24°:** ni el grupo más denso alcanza a la presa dispersa.
 - **Límites:** las presas intermedias vienen de otros experimentos y pueden diferir en más que la densidad. Que el valle *impida* evolucionar el enjambre es una hipótesis; la prueba directa sería arrancar la evolución desde presas ya agrupadas y ver si el enjambre se mantiene a 6° y se pierde a 24° (el motor aún no sabe arrancar desde genomas dados).
 
-### Sensor de sectores, intermedio entre la retina y el exacto: diseño y predicción (2026-12-22, sin lanzar)
+### Sensor de sectores, intermedio entre la retina y el exacto: diseño y predicción (2026-12-22; en curso)
+
+**En curso:** [51212371653](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51212371653), `p1_sensor_sectores`, lanzada el 2026-12-23 a las 00:50 UTC; 160 corridas, 40 trabajos, ~2–2.5 h. La predicción de abajo se subió antes (commit 8e0ee86).
 
 **Pregunta:** ¿lo que hace el depredador al perder a las presas sigue decidiendo si hay enjambre cuando su información no es perfecta?
 
