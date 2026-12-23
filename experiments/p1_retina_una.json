@@ -1,0 +1,56 @@
+{
+ "name": "p1_retina_una",
+ "_nota": "Paper 1: ¿la retina falla sin confusión porque no señala a una presa o por su formato de 12 bits? Misma retina y misma red, pero solo se enciende el sector de la presa visible más cercana (pred_retina=2). Comparar con la retina (barrido_giro_info, p1_busqueda_recta_otros) y con el sensor de sectores (p1_sensor_sectores). Medir con la vara única.",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "retina1_g06_sin": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 2
+   }
+  },
+  "retina1_g06_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 2,
+    "pred_search": 1
+   }
+  },
+  "retina1_g24_sin": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 2
+   }
+  },
+  "retina1_g24_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 2,
+    "pred_search": 1
+   }
+  }
+ }
+}

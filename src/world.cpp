@@ -182,6 +182,7 @@ void World::perceive(int i, Perception& p) {
                 } else {
                     p.n_enemy++;
                     if (sector >= 0) p.retina |= 1u << sector;
+                    if (sector >= 0 && d < p.retina_near_d) { p.retina_near_d = d; p.retina_near = 1u << sector; }
                     if (d < p.enemy_d) { p.enemy_d = d; p.enemy_x = ex; p.enemy_y = ey; p.enemy_idx = j; }
                     if (lock && o.id == a.target_id && vis && !((P.pred_occlusion & 2) && occluded_from(a, o))) { lk_d = d; lk_x = ex; lk_y = ey; lk_j = j; }
                 }

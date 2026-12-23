@@ -1,0 +1,72 @@
+{
+ "name": "p1_huecos_mapa",
+ "_nota": "Paper 1: giros que faltaban en la figura 2C (exacto sin confusión): arranque uniforme con búsqueda evolucionada a 8, 10 y 12°, y búsqueda recta con arranque central a 3 y 8°. Mismos parámetros que p1_arranque_uniforme y p1_busqueda_recta. Medir con la vara única.",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "exacta_g08_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.139626,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g10_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.174533,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g12_sin_unif": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 1,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.20944,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0
+   }
+  },
+  "exacta_g03_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.05236,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_search": 1
+   }
+  },
+  "exacta_g08_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.139626,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_search": 1
+   }
+  }
+ }
+}

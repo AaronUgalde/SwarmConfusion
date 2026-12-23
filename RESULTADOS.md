@@ -477,6 +477,26 @@ Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/me
 - **No revive "la rapidez decide":** vale para esta celda. Como regla general entre celdas, la rapidez falló.
 - **Figuras nuevas:** `figuras/fig_trayectorias.*` (caso mediano: semilla 7, partida 8, elegido con la regla escrita en el script antes de ver dibujos) y `figuras/fig_sensores.*` (esquema de los tres sensores, posiciones ilustrativas). Scripts en `scripts/figuras/`.
 
+### En curso: retina que señala a una sola presa, y los giros que faltaban en la figura 2C (lanzado 2026-12-22)
+
+**1. `p1_retina_una` (80 corridas).** ¿La retina falla sin confusión porque no señala a una presa, o por su formato de 12 bits? Los tres evaluadores del borrador lo señalaron. Parámetro nuevo `pred_retina=2` (regresión 11/11): misma retina, red y 12 bits, pero solo se enciende el sector de la presa visible más cercana. Comprobado contra un cálculo independiente: 0 diferencias en 10 000 pasos. Exacto lo mismo que `retina_*` en lo demás. Arranque central, sin confusión, 6 y 24°, búsqueda evolucionada y recta, 20 semillas.
+
+Predicción escrita antes de lanzar (vara única, densidad final ≥ 5; piso del azar 3/20):
+
+| celda | predicción | retina normal | sensor de sectores |
+|---|---|---|---|
+| 6° recta | ≥ 16/20 | 1/20 | 20/20 |
+| 24° recta | ≥ 16/20 | 0/20 | 20/20 |
+| 24° evolucionada | ≤ 4/20 | 0/12 | 0/20 |
+| 6° evolucionada | ≥ 16/20 (menos segura) | 0/30 | 20/20 |
+
+**Regla de decisión (las dos celdas con búsqueda recta):**
+- las dos ≥ 16/20: **señalar a una presa es lo que cuenta**, y el paper puede decirlo;
+- las dos ≤ 4/20: **es el formato de la entrada** (o que la red no aprende a usarlo), y el alcance "depredadores que distinguen a una presa" hay que reescribirlo;
+- otro caso: cuentan las dos cosas, o depende del giro; se reporta tal cual.
+
+**2. `p1_huecos_mapa` (100 corridas).** Exacto sin confusión: arranque uniforme con búsqueda evolucionada a 8, 10 y 12°; búsqueda recta con arranque central a 3 y 8°. Predicción: ≥ 16/20 en las cinco (están entre celdas de 19 o 20 de 20). Si alguna falla, la curva de la figura 2C no era plana y hay que decirlo.
+
 ### Lesiones en los cerebros (2026-12-22)
 
 Solo evaluación, protocolo escrito antes de medir. `scripts/controles_p1/lesion.{cpp,py}`, datos en `runs/mecanismo/2026-12-22/lesion_{pred,lado,presa}.csv`, figura `figuras/fig_lesiones.*`. Exacto sin confusión, arranque central, búsqueda libre; 92 depredadores, 88 daban vueltas.

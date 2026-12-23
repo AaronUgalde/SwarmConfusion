@@ -98,7 +98,9 @@ public:
         const bool retina = P.pred_retina && a.kind == PRED;
         if (retina) {
             // retina tipo Olson: solo sabe en qué sectores hay presas, no cuál está más cerca ni a qué distancia
-            for (int k = 0; k < 12; k++) in[1 + k] = (p.retina >> k) & 1u;
+            // (con pred_retina = 2, solo el sector de la más cercana: mismos 12 bits, pero señala a una)
+            const auto bits = P.pred_retina == 2 ? p.retina_near : p.retina;
+            for (int k = 0; k < 12; k++) in[1 + k] = (bits >> k) & 1u;
             in[13] = in[14] = in[15] = 0;
         } else {
         in[1] = std::min(1.f, p.n_kin / 5.f);

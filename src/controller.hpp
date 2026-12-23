@@ -20,6 +20,8 @@ struct Perception {
     float enemy_d = 1e9f, enemy_x = 0, enemy_y = 0;
     unsigned retina = 0;      // bit k = hay enemigo visible en el sector k (12 sectores sobre el campo visual)
     unsigned retina_kin = 0;  // ídem para congéneres
+    unsigned retina_near = 0;  // solo el sector del enemigo visible más cercano (pred_retina = 2)
+    float retina_near_d = 1e9f;
     // presa "rays": distancia al congénere y al depredador más cercanos de cada sector (> alcance = nada).
     // Solo se llenan con el controlador "rays".
     static constexpr int RAYMAX = 64;
