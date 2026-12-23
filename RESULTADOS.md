@@ -419,7 +419,7 @@ A velocidad 3 y presa a 8° sí es monótono. No se puede afirmar que todo el ma
 Conteos "en la corrida" (densidad ≥ 5). Con arranque central, normal contra recta: p < 1e-4 en 10, 12, 24 y 57° (Fisher, sin corregir). A 57° uniforme la vara pasa de 7/20 a 20/20.
 
 - **El giro rápido, por sí solo, no impide el enjambre sin confusión.** Con arranque central lo impide que el depredador vuelva sobre el grupo tras atravesarlo; con arranque uniforme, a 24° el exacto normal ya da grupos densos (20/20 en la vara).
-- **Idea central del paper (aprobada el 2026-12-22):** con un depredador que conoce la posición exacta de las presas que ve, lo que hace al perderlas de vista puede decidir si el enjambre evoluciona sin confusión.
+- **Idea central del paper (aprobada el 2026-12-23, tras el sensor de sectores):** con un depredador que distingue a la presa más cercana, aunque sea de forma gruesa, lo que hace al perder de vista a las presas puede decidir si el enjambre evoluciona sin confusión. La versión del 2026-12-22 exigía posición exacta.
 - **No es un depredador inútil:** ante presas dispersas, los evolucionados con búsqueda recta a 10, 24 y 57° dejan 0.3, 0.0 y 0.6 vivas de 50. Ante presas agrupadas dejan 20.6, 14.0 y 6.2.
 - **Dar vueltas es eficaz contra un grupo único:** el exacto normal de 57° deja 0.2 vivas de esas mismas presas agrupadas. Se parece a la búsqueda local que hacen depredadores reales; es una analogía por citar y verificar, no un resultado.
 - **El depredador fijo apunta a lo mismo (evaluación, no evolución; 12 semillas).** Su controlador suma un ruido al giro proporcional al giro máximo, así que a giros altos zigzaguea al buscar (236 de 300 a 57°). Ventaja de agruparse, normal → recta: 36° +5.1 → +10.0; 45° +0.9 → +7.5; 57° 0.0 → +3.7 [2.8, 4.9]. En el barrido, giro y calidad de búsqueda recta están mezclados.
@@ -446,7 +446,7 @@ Solo evaluación. Las dos predicciones se escribieron antes de medir.
 - **La búsqueda recta devuelve la ventaja** (exacta, arranque central, 6/10/12/24/57°): de +6.7, +3.2, 0.0, −0.4, 0.0 a +25.1, +19.9, +18.8, +14.2, +6.0.
 - **Retina con búsqueda normal:** agruparse cuesta presas en 6 de 7 giros (−8 a −21), lo que encaja con que no haya enjambre.
 - **Límites:** ya conocía la ventaja de algunas celdas; las presas de prueba evolucionaron contra el exacto; "hay enjambre cuando agruparse paga" es casi lo que hace la selección, así que sirve de comprobación, no de titular.
-- **Consecuencia:** la redacción "depende de qué tan rápido vuelve el depredador al grupo" **no se sostiene**. Lo firme es la intervención: cambiar solo lo que hace el depredador exacto al perder de vista a las presas lleva de 0/30 a 20/20 a 24°. Es la idea central aprobada por el usuario el 2026-12-22.
+- **Consecuencia:** la redacción "depende de qué tan rápido vuelve el depredador al grupo" **no se sostiene**. Lo firme es la intervención: cambiar solo lo que hace el depredador exacto al perder de vista a las presas lleva de 0/30 a 20/20 a 24°. Fue la base de la idea central aprobada el 2026-12-22, ampliada el 2026-12-23 (ver "Sensor de sectores").
 
 ### Cambiar solo la búsqueda en el mismo depredador quita o devuelve la ventaja de agruparse (2026-12-22)
 

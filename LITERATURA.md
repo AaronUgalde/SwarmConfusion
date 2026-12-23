@@ -154,7 +154,7 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 
 ## 4. ¿Es novedoso lo nuestro?
 
-**Afirmación central vigente (2026-12-22):** con un depredador que conoce la posición exacta de las presas que ve, lo que hace al perderlas de vista puede decidir si el enjambre evoluciona sin confusión. La retina, el caso de Olson, queda fuera de esta explicación.
+**Afirmación central vigente (2026-12-23):** con un depredador que distingue a la presa más cercana, aunque sea de forma gruesa, lo que hace al perder de vista a las presas puede decidir si el enjambre evoluciona sin confusión. La retina, el caso de Olson, queda fuera de esta explicación: enciende todos los sectores con presas sin señalar a una (que esa sea la causa no está probado).
 
 **Afirmación anterior (2026-12-08, solo con arranque central, `barrido_giro_info`, 762 corridas):** si la confusión es *necesaria* para el enjambre depende de la **información sensorial y del giro** del depredador. Con información exacta y giro lento (red exacta a 3–6°, perseguidor fijo a 3–24°) el enjambre evoluciona sin confusión; con giro rápido, la confusión se vuelve necesaria. Con retina binaria la confusión es necesaria siempre, y si el depredador es ágil (≥ 12°) ni con ella hay enjambre. Olson (retina, 6°) y Li (exacta, 2.9°) quedan en regiones distintas del mismo mapa en giro e información. Pero a velocidad 1:1, como en Li, nuestro depredador casi no caza y no hay enjambre (`barrido_li`); falta probar si lo que reconcilia es la presión de depredación (`reconciliar_li`: velocidad, giro simétrico y 3 depredadores).
 
