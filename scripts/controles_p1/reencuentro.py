@@ -1,14 +1,15 @@
 """¿Predice el reencuentro con el grupo en qué celdas evoluciona el enjambre sin confusión? (solo evaluación)
 uso: python3 scripts/controles_p1/reencuentro.py <binario reencuentro> [salida.csv]
-(PRESA=<carpeta de corridas> cambia las presas de prueba.)
+(PRESA=<carpeta de corridas> cambia las presas de prueba; CELDAS="p1_blanco_fijo/exacta* ..." cambia las celdas.)
 Cada depredador evolucionado caza a las mismas presas agrupadas (exacta 57° con búsqueda recta), con el arranque y la búsqueda de su celda."""
-import csv, os, subprocess, sys, collections
+import csv, glob, os, subprocess, sys, collections
 from concurrent.futures import ThreadPoolExecutor
 B = "runs/barrido_giro_info/"; U = "runs/p1_arranque_uniforme/"; Q = "runs/p1_busqueda_recta/"
 PRESA = os.environ.get("PRESA", Q + "exacta_g57_sin_recta")
 C = [B + f"{i}_g{g}_sin" for i in ("exacta", "fija", "retina") for g in ("03", "06", "08", "10", "12", "24", "36", "45", "57")]
 C += [U + f"{i}_g{g}_sin_unif" for i in ("exacta", "fija") for g in ("03", "06", "24", "57")]
 C += [Q + f"exacta_g{g}_sin{s}" for s in ("_recta", "_unif_recta") for g in ("06", "10", "12", "24", "57")]
+if os.environ.get("CELDAS"): C = [c for p in os.environ["CELDAS"].split() for c in sorted(glob.glob("runs/" + p))]
 C = [c for c in C if os.path.isdir(c)]
 def f(j):
     c, s = j; d = f"{c}/seed{s}/"
