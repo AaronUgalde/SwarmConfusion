@@ -171,7 +171,7 @@ Leído en arXiv v1 (texto y tablas 1 y 2 verificados); la versión de NJP tiene 
 - **Lo que ya no se puede presentar como nuevo:**
   - que agruparse pueda pagar sin confusión cuando el depredador pierde contacto con el grupo (Kunz et al. 2006, por el tiempo de manipulación);
   - que el agrupamiento pueda evolucionar sin confusión, dicho así en general (Oboshi et al. 2002 en parte; Demšar et al. 2016; Biswas et al. 2014, con selección individual).
-  - lo mismo con aprendizaje por refuerzo: Ivanov y Palamas 2022 ([arXiv 2209.06338](https://arxiv.org/abs/2209.06338)) dicen que la dilución basta para formar grupos (**solo leí el resumen**; leerlo completo antes de citarlo);
+  - lo mismo con aprendizaje por refuerzo: Ivanov y Palamas 2022 ([arXiv 2209.06338](https://arxiv.org/abs/2209.06338)) dicen que la dilución basta para formar grupos (**texto completo leído el 2026-12-22**). La presa aprende con PPO; el depredador es una regla fija que persigue a la última presa que entró en su radio, y eso es su "confusión", siempre activa: no comparan con y sin ella, así que no citarlo como agrupamiento sin confusión. **Con menos de dos presas en su radio va hacia la más cercana de toda la arena,** o sea que nunca tiene que buscar. No varían el giro ni la búsqueda;
 - **Lo que no encontré en ningún trabajo:**
   - variar el **giro** del depredador y cruzarlo con el tipo de persecución y la confusión en un modelo evolutivo;
   - que un depredador que **evoluciona** aprenda a dar vueltas y así vuelva rápido al grupo, y que eso cree la necesidad de confusión cuando las presas empiezan juntas;
