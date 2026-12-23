@@ -477,6 +477,24 @@ Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/me
 - **No revive "la rapidez decide":** vale para esta celda. Como regla general entre celdas, la rapidez falló.
 - **Figuras nuevas:** `figuras/fig_trayectorias.*` (caso mediano: semilla 7, partida 8, elegido con la regla escrita en el script antes de ver dibujos) y `figuras/fig_sensores.*` (esquema de los tres sensores, posiciones ilustrativas). Scripts en `scripts/figuras/`.
 
+### ¿Dan vueltas en todo el mapa, o solo a 24°? (2026-12-22)
+
+Comprobación tras una crítica de la cuarta evaluación. Solo evaluación, `vueltas_mapa.py` y `vueltas_ciego.py` (en `scripts/controles_p1/`), exacto sin confusión, arranque central, contra las mismas presas agrupadas (exacta 57° recta).
+
+| giro | n | avance en 100 pasos a ciegas, mediana (máx. 300) | depredadores que avanzan < 100 | capturas en 150 pasos tras la pérdida: su búsqueda / recta |
+|---|---|---|---|---|
+| 3° | 30 | 81 | 21 | 1.4 / 0.6 |
+| 6° | 30 | 51 | 30 | 3.7 / 0.9 |
+| 8° | 20 | 22 | 20 | 5.0 / 0.9 |
+| 10° | 20 | 23 | 18 | 5.6 / 1.0 |
+| 12° | 30 | 24 | 29 | 7.2 / 1.1 |
+| 24° | 30 | 14 | 30 | 10.3 / 2.1 |
+| 57° | 12 | 7 | 11 | 11.5 / 4.7 |
+
+- **Casi todos dan vueltas, también los lentos.** Lo que cambia con el giro es lo cerradas que son y cuánto les sirven: su búsqueda captura más que la recta en 170 de 172 depredadores, pero la diferencia es mínima a 3° y grande a 24°. El borrador dice "los ágiles evolucionan para dar vueltas": hay que corregirlo a "todos dan vueltas; a los ágiles les sirve para volver".
+- **La medida anterior (tramos de ≥ 100 pasos sin ver presas) engaña si se compara entre giros:** solo cuenta pérdidas largas y la dominan los pocos depredadores que no dan vueltas. Contra estas presas da 234, 195 y 203 a 10, 12 y 57°; en 10°, 2 de 20 depredadores aportan 128 de los 135 tramos.
+- **También con otros arranques y sensores:** uniforme 67, 54, 14 y 8 (3, 6, 24, 57°); sectores 50, 24 y 15 (6, 12, 24°).
+
 ### Figura principal del paper 1 (2026-12-22)
 
 `figuras/fig_mapa.svg` (también `.pdf` y `.png`), hecha con `scripts/figuras/fig_mapa.py` desde `figuras/fig_mapa.csv` (una fila por semilla). A: exacto con y sin confusión; B: retina con y sin confusión; C: exacto sin confusión, según búsqueda y arranque.

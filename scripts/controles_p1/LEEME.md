@@ -14,4 +14,5 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `sectores.py`: pone el sensor de sectores (`pred_sect`) a exactos ya evolucionados y mide si cazan y si agruparse paga (binario de `reencuentro.cpp`; 21 s).
 - `sectores_evo.py`: en los que evolucionaron con ese sensor, desplazamiento sin presas a la vista y cambio de búsqueda (binarios de `busqueda.cpp` y `reencuentro.cpp`; 23 s).
 - `trayectoria.cpp`, `trayectoria.py`: bifurcan la misma partida cuando el depredador pierde de vista al grupo (su búsqueda o recta) y eligen el caso mediano para la figura.
+- `vueltas_ciego.py`, `vueltas_mapa.py`: si los depredadores dan vueltas al perder al grupo, en cada giro (la primera es la medida buena).
 - `cambia_busqueda.py`: cambia solo `pred_search` en depredadores ya evolucionados y mide la ventaja de agruparse (usa el binario de `reencuentro.cpp`; 58 s).

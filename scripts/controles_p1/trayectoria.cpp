@@ -1,6 +1,6 @@
 // Trayectoria: trayectoria prey pred partida params.cfg despues recta archivo|- [clave valor...]
 // Busca el primer paso, después de alguna captura, en que el depredador deja de ver presas. Desde ahí sigue `despues` pasos con
-// su búsqueda (recta=0) o en línea recta (recta=1); hasta ese paso las dos partidas son idénticas.
+// su búsqueda (recta=0) o en línea recta (recta=1), o con su búsqueda pero sin poder ver presas (recta=2: conducta de búsqueda pura); hasta ese paso las dos partidas son idénticas.
 // Imprime: paso de la pérdida, vivas entonces, densidad entonces, capturas después, pasos hasta volver a ver una presa (-1 = no),
 // desplazamiento neto del depredador después. Con archivo, guarda x,y del depredador y de las presas en cada paso.
 #include <algorithm>
@@ -34,7 +34,7 @@ int main(int c,char**v){
   if(t0>=0){ux+=dl(z->x-px);uy+=dl(z->y-py);if(see&&vuelve<0)vuelve=t-t0;}
   px=z->x;py=z->y;
   if(!A)break;
-  if(t0<0&&vio&&!see&&w.cnt.kills>0){t0=t;A0=A;k0=w.cnt.kills;w.P.pred_search=recta;
+  if(t0<0&&vio&&!see&&w.cnt.kills>0){t0=t;A0=A;k0=w.cnt.kills;w.P.pred_search=recta==1;if(recta==2)for(auto&b:w.agents)if(b.kind==PRED)b.g.b[G_VRANGE]=0;
    for(auto&a:w.agents)if(a.kind==PREY)for(auto&b:w.agents)if(b.kind==PREY&&&a!=&b){double x=dl(a.x-b.x),y=dl(a.y-b.y);de0+=x*x+y*y<900;}de0/=A;}
   vio=see;
   if(t0>=0&&t-t0>=D)break;}
