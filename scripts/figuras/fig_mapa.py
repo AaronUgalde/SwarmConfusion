@@ -7,7 +7,7 @@ import csv, math, shutil, subprocess, sys, collections
 CSV = "figuras/fig_mapa.csv"
 if "--datos" in sys.argv:
     filas = {}
-    for a in ("vara_mapa", "vara", "vara_recta_evo"):
+    for a in ("vara_mapa", "vara", "vara_recta_evo", "vara_una"):
         for r in csv.DictReader(open(f"runs/mecanismo/2026-12-22/{a}.csv")):
             c = r["cond"]
             usa = a == "vara_mapa" or (c.startswith("exacta") and c.endswith(("_sin_unif", "_recta")))

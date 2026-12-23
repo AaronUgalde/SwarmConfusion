@@ -477,9 +477,9 @@ Solo evaluación, `scripts/controles_p1/trayectoria.{cpp,py}`, datos en `runs/me
 - **No revive "la rapidez decide":** vale para esta celda. Como regla general entre celdas, la rapidez falló.
 - **Figuras nuevas:** `figuras/fig_trayectorias.*` (caso mediano: semilla 7, partida 8, elegido con la regla escrita en el script antes de ver dibujos) y `figuras/fig_sensores.*` (esquema de los tres sensores, posiciones ilustrativas). Scripts en `scripts/figuras/`.
 
-### En curso: retina que señala a una sola presa, y los giros que faltaban en la figura 2C (lanzado 2026-12-22)
+### Retina que señala a una sola presa, y los giros que faltaban: se cumplieron las nueve predicciones (2026-12-23)
 
-**Corrida:** [51240800305](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51240800305), lanzada 2026-12-23 03:46 UTC, 36 trabajos de 5 semillas en una sola tanda, 180 corridas. Fin estimado: ~06:30 UTC. Las predicciones se subieron antes de lanzar (commit cd45778).
+**Corrida:** [51240800305](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51240800305), 2026-12-23 03:46–07:15 UTC, 180/180 corridas completas, parámetros comprobados. Las predicciones se subieron antes de lanzar (commit cd45778).
 
 **1. `p1_retina_una` (80 corridas).** ¿La retina falla sin confusión porque no señala a una presa, o por su formato de 12 bits? Los tres evaluadores del borrador lo señalaron. Parámetro nuevo `pred_retina=2` (regresión 11/11): misma retina, red y 12 bits, pero solo se enciende el sector de la presa visible más cercana. Comprobado contra un cálculo independiente: 0 diferencias en 10 000 pasos. Exacto lo mismo que `retina_*` en lo demás. Arranque central, sin confusión, 6 y 24°, búsqueda evolucionada y recta, 20 semillas.
 
@@ -498,6 +498,34 @@ Predicción escrita antes de lanzar (vara única, densidad final ≥ 5; piso del
 - otro caso: cuentan las dos cosas, o depende del giro; se reporta tal cual.
 
 **2. `p1_huecos_mapa` (100 corridas).** Exacto sin confusión: arranque uniforme con búsqueda evolucionada a 8, 10 y 12°; búsqueda recta con arranque central a 3 y 8°. Predicción: ≥ 16/20 en las cinco (están entre celdas de 19 o 20 de 20). Si alguna falla, la curva de la figura 2C no era plana y hay que decirlo.
+
+**Resultado** (vara única en `runs/mecanismo/2026-12-22/vara_una.csv`; las 168 filas de control repetidas salieron idénticas):
+
+| celda | vara única | en la corrida | ¿predicción? | retina normal (vara) |
+|---|---|---|---|---|
+| retina de una presa, 6° recta | **20/20** | 20/20 | sí | 1/20 (p = 3e-10) |
+| retina de una presa, 24° recta | **20/20** | 20/20 | sí | 0/20 (p = 1e-11) |
+| retina de una presa, 24° evolucionada | **1/20** | 0/20 | sí | 0/12 |
+| retina de una presa, 6° evolucionada | **20/20** | 20/20 | sí | 0/30 (p = 2e-14) |
+| exacto 3° recta | 19/20 | 19/20 | sí | |
+| exacto 8° recta | 20/20 | 20/20 | sí | |
+| exacto 8° uniforme | 19/20 | 15/20 | sí | |
+| exacto 10° uniforme | 18/20 | 14/20 | sí | |
+| exacto 12° uniforme | 20/20 | 14/20 | sí | |
+
+- **Regla de decisión: señalar a una presa es lo que cuenta.** Con los mismos 12 bits y la misma red, encender un sector en vez de todos devuelve el patrón del exacto. El formato de la entrada no explica el fallo de la retina. El paper ya puede decirlo.
+- **La figura 2C ya no tiene huecos:** la búsqueda recta da ≥ 19/20 en los siete giros; el arranque uniforme, ≥ 18/20 hasta 24°.
+- **Por qué, medido después de ver el resultado y sin predicción** (`scripts/controles_p1/retina_una.py`, 12 semillas × 10 partidas, tres juegos de presas agrupadas):
+
+| depredador evolucionado con búsqueda libre | dan vueltas a ciegas (< 100 de 300) | presas dispersas vivas (su búsqueda) | ventaja de agruparse, libre → recta |
+|---|---|---|---|
+| una presa, 6° | 12/12 (mediana 51) | 3.8 | +5.3 a +11.4 → +25.6 a +28.3 |
+| una presa, 24° | 12/12 (16) | 0.4 | −0.3 a 0.0 → +17.1 a +22.8 |
+| normal, 6° | 9/12 (53) | 26.4 | −10.9 a −5.5 → +4.1 a +5.9 |
+| normal, 24° | 10/12 (28) | 30.1 | −21.8 a −21.0 → −8.4 a −7.2 |
+
+  - Las dos retinas dan vueltas; lo que cambia es que la normal caza mal a las presas dispersas. Dispersarse ya defiende, y a 24° agruparse sale peor incluso con búsqueda recta.
+- **Límites:** solo 6 y 24°, arranque central y sin confusión; la presa señalada es siempre la más cercana, no se probó otra elección.
 
 ### Lesiones en los cerebros (2026-12-22)
 
@@ -642,7 +670,7 @@ Recta contra evolucionada (Fisher, dos colas): 24°, p = 1.5e-11; 12°, p = 3.4e
 - **Regla de decisión: SE MANTIENE.** Con 15° de resolución, sin distancia ni número de presas, el resultado es el del exacto.
 - **También dan vueltas** (`scripts/controles_p1/sectores_evo.py`, 12 semillas × 10 partidas): sin presas a la vista avanzan 27 (12°) y 41 (24°) de 300 posibles en 100 pasos; el exacto, medido igual, 25 y 12. A 6° casi no hay tramos así de largos (1).
 - **Cambiar solo la búsqueda en los mismos genomas da lo mismo** (tres juegos de presas agrupadas): ventaja libre → recta en los que evolucionaron libres, 12°: −0.2 a +1.1 → +15.7 a +18.3; 24°: +0.7 a +1.2 → +9.3 a +14.2. Quitar la recta la baja en los 9 casos. Ante presas dispersas quedan ≤ 0.3 vivas a 12 y 24° con cualquiera de las dos. Esta medida se hizo después de ver el resultado y sin predicción.
-- **Qué dice de la retina:** la resolución angular y la falta de distancia no explican por qué la retina necesita la confusión. Quedan dos diferencias, sin separar: la retina enciende todos los sectores ocupados en vez de señalar a la presa más cercana, y recibe 12 bits en vez de seno y coseno.
+- **Qué dice de la retina:** la resolución angular y la falta de distancia no explican por qué la retina necesita la confusión. Quedaban dos diferencias, separadas después (ver "Retina que señala a una sola presa": cuenta la primera): la retina enciende todos los sectores ocupados en vez de señalar a la presa más cercana, y recibe 12 bits en vez de seno y coseno.
 - **Límites:** solo arranque central; 6, 12 y 24°; el sensor sigue eligiendo por el depredador cuál es la presa más cercana.
 
 ### Li et al. 2023: su "enjambre" no es el nuestro

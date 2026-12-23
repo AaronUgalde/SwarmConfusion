@@ -17,3 +17,4 @@ Se corren desde la raíz del repo y necesitan `runs/p1_*` y `runs/barrido_giro_i
 - `vueltas_ciego.py`, `vueltas_mapa.py`: si los depredadores dan vueltas al perder al grupo, en cada giro (la primera es la medida buena).
 - `lesion.cpp`, `lesion.py`: lesiones en los cerebros (conexiones que enderezan la búsqueda, memoria, entradas de la presa).
 - `cambia_busqueda.py`: cambia solo `pred_search` en depredadores ya evolucionados y mide la ventaja de agruparse (usa el binario de `reencuentro.cpp`; 58 s).
+- `retina_una.py`: retina que señala a una sola presa frente a la normal: vueltas a ciegas y ventaja de agruparse al cambiar la búsqueda (31 s).
