@@ -127,6 +127,18 @@ public:
         in[12] = in[13] = 0;  // sin uso (conservan el formato de 16 entradas y 264 pesos)
         in[14] = 0.6f;        // entrada constante (segundo sesgo)
         in[15] = std::min(1.f, p.n_enemy / 5.f);
+        if (P.pred_sect > 0 && a.kind == PRED) {
+            // sensor intermedio: sector de la presa más cercana (12 = los de la retina de Olson), sin distancia ni conteo
+            if (p.n_enemy > 0) {
+                const float half = a.g.b[G_VANGLE], w = 2 * half / P.pred_sect;
+                const int s = std::clamp((int)((rel_angle(p.enemy_x, p.enemy_y, a.h) + half) / w), 0, P.pred_sect - 1);
+                const float c = -half + (s + 0.5f) * w;
+                in[9] = std::sin(c);
+                in[10] = std::cos(c);
+            }
+            in[11] = 1;
+            in[15] = 0;
+        }
         }
 
         const auto& w = a.g.w;

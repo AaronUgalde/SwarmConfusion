@@ -91,6 +91,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
 | `walls=1`, `world=500` | caja cerrada en vez de toro: la posición se recorta al borde (como `applyBoundary` de Olson) |
 | `spawn_frac=f` | las presas arrancan en un cuadrado central de lado f·world (Olson: 0.6) |
 | `pred_const=1` | el depredador va siempre a tope e intenta capturar al contacto, sea cual sea su controlador |
+| `pred_sect=K` | sensor intermedio: el depredador exacto solo sabe en cuál de K sectores está la presa más cercana (sin ángulo exacto, distancia ni número) |
 | `pred_seed_brain=0` | el depredador `neural` con información exacta arranca con cerebro al azar (si no, con un reflejo de persecución) |
 | `pred_speed=v` | velocidad del depredador (3 por defecto; la presa va a 1) |
 
@@ -248,6 +249,7 @@ gh run download <id> -D runs/gh_x/<id> -n resultados      # el artefacto "result
    - **fijo y retina con búsqueda recta, terminado:** [51164856636](https://github.com/AaronUgalde/SwarmConfusion/actions/runs/51164856636), `p1_busqueda_recta_otros`, 80/80. Fijo 45 y 57°: 20/20 (antes 0). Retina 6 y 24°: 0/20. Tres de cuatro predicciones, pero el fijo no cuenta como prueba independiente (ver la idea central); falló retina 6°, que tiene un valle de aptitud (RESULTADOS.md);
    - **literatura (2026-12-22):** Kunz et al. 2006 ya observó que, sin confusión, agruparse paga si el depredador pierde contacto con el grupo. Hay que citarlo como antecedente directo; lo nuevo es el giro, la búsqueda que evoluciona y la intervención (LITERATURA.md §4). Biswas 2014 y Demšar 2015 ya leídos: ninguno varía el giro. Biswas obtiene agrupamiento sin confusión con selección individual y critica los modelos clonales por eliminar la dilución; hay que responderle en la introducción;
    - **experimentos principales cerrados (decisión del usuario, 2026-12-22):** no se lanza nada más para el paper 1. La prueba de arrancar desde presas agrupadas con retina queda fuera; el valle va en la discusión como hipótesis;
+   - **reabierto solo para el sensor intermedio (decisión del usuario, 2026-12-22):** `experiments/p1_sensor_sectores.json`, 160 corridas, diseño y predicción escritos en RESULTADOS.md ("Sensor de sectores"). **Aún sin lanzar;** el borrador se escribe en paralelo;
    - **medir con la vara única** (presa sola, misma duración y arranque) al comparar arranques o duraciones; el umbral de 5 en la corrida no es comparable;
    - el cociente de radios de giro **no** ordena el mapa al cambiar la velocidad; a velocidad 3 y presa a 4–16° sí lo ordena;
    - Li mide alineación y un agrupamiento leve (0.85 de la distancia al azar), no grupos densos; no contarlo como contradicción directa.

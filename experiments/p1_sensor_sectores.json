@@ -1,0 +1,117 @@
+{
+ "name": "p1_sensor_sectores",
+ "_nota": "Paper 1: sensor intermedio. Misma red y arranque que el exacto, pero de la presa más cercana solo sabe en cuál de los 12 sectores de 15° de Olson está (sin ángulo exacto, distancia ni número). ¿La búsqueda sigue decidiendo si hay enjambre sin confusión cuando la información no es perfecta? Comparar con barrido_giro_info, p1_busqueda_recta y retina. Medir con la vara única.",
+ "config": "configs/olson.cfg",
+ "replicates": 20,
+ "gens": 1200,
+ "pop": 60,
+ "conditions": {
+  "sector_g06_sin": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12
+   }
+  },
+  "sector_g06_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12,
+    "pred_search": 1
+   }
+  },
+  "sector_g12_sin": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.20944,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12
+   }
+  },
+  "sector_g12_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.20944,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12,
+    "pred_search": 1
+   }
+  },
+  "sector_g24_sin": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12
+   }
+  },
+  "sector_g24_sin_recta": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 0,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12,
+    "pred_search": 1
+   }
+  },
+  "sector_g06_con": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 1,
+    "pred_max_turn": 0.10472,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12
+   }
+  },
+  "sector_g24_con": {
+   "set": {
+    "controller": "retina",
+    "spawn_frac": 0.6,
+    "pred_const": 1,
+    "confusion": 1,
+    "pred_max_turn": 0.418879,
+    "pred_controller": "neural",
+    "pred_retina": 0,
+    "pred_seed_brain": 0,
+    "pred_sect": 12
+   }
+  }
+ }
+}

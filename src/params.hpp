@@ -22,6 +22,8 @@ struct Params {
     int pred_const = 0;           // 1 = el depredador va siempre a toda velocidad e intenta capturar al contacto, sea cual
                                   // sea su controlador: así solo cambia la información (barrido giro × información)
     int pred_retina = 0;          // 1 = depredador neural con retina binaria de 12 sectores, siempre a toda velocidad
+    int pred_sect = 0;            // K > 0: sensor intermedio del depredador neural exacto: de la presa más cercana solo sabe en cuál
+                                  // de K sectores del campo visual está (centro del sector); sin distancia ni número de presas
     int pred_lock = 0;            // 1 = el depredador persigue a la misma presa mientras la vea
     int pred_search = 0;          // 1 = sin ninguna presa a la vista, el depredador va recto (0 = lo que diga su controlador)
     int prey_stop = 0;            // 1 = la presa "retina" tiene una 2.ª salida: moverse o quedarse quieta (Olson 2013)

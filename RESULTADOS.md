@@ -513,6 +513,42 @@ A la retina, a diferencia de los otros, le resulta más fácil cazar presas agru
 - **Retina 24°:** ni el grupo más denso alcanza a la presa dispersa.
 - **Límites:** las presas intermedias vienen de otros experimentos y pueden diferir en más que la densidad. Que el valle *impida* evolucionar el enjambre es una hipótesis; la prueba directa sería arrancar la evolución desde presas ya agrupadas y ver si el enjambre se mantiene a 6° y se pierde a 24° (el motor aún no sabe arrancar desde genomas dados).
 
+### Sensor de sectores, intermedio entre la retina y el exacto: diseño y predicción (2026-12-22, sin lanzar)
+
+**Pregunta:** ¿lo que hace el depredador al perder a las presas sigue decidiendo si hay enjambre cuando su información no es perfecta?
+
+**Sensor (`pred_sect=12`, apagado por defecto; regresión 11/11):** misma red, mismo arranque al azar y misma velocidad que el exacto. De la presa más cercana solo sabe en cuál de los 12 sectores de 15° de Olson está. No recibe el ángulo exacto, la distancia ni cuántas presas ve. Frente a la retina, señala solo a la más cercana, no todos los sectores ocupados; también cambia la forma de la entrada (seno y coseno del centro del sector, no 12 bits).
+
+**Diseño:** `experiments/p1_sensor_sectores.json`, 8 condiciones × 20 semillas × 1200 generaciones, arranque central: 6, 12 y 24° sin confusión, con búsqueda evolucionada y recta; 6 y 24° con confusión y búsqueda evolucionada. 160 corridas, 40 trabajos, una sola tanda.
+
+**Comprobación previa, sin evolución** (`scripts/controles_p1/sectores.py`, 12 semillas × 10 partidas): se les pone el sensor a exactos ya evolucionados. Ventaja de agruparse y presas dispersas que quedan vivas, de 50:
+
+| giro | libre: ventaja (dispersas vivas) | recta: ventaja (dispersas vivas) |
+|---|---|---|
+| 6° | −0.8 [−7.8, 5.1] (10.9) | +15.8 [9.9, 21.4] (15.1) |
+| 12° | −1.2 [−3.2, 0.3] (1.8) | +18.8 [16.9, 20.4] (0.2) |
+| 24° | −0.4 [−1.0, −0.1] (0.5) | +14.4 [13.3, 15.4] (0.6) |
+| 57° | −1.1 [−2.5, −0.2] (1.2) | +2.7 [0.6, 4.7] (2.4) |
+
+Sigue cazando bien a 12 y 24°. A 6° caza peor sin haber evolucionado con este sensor. Con 6 o 4 sectores el patrón a 12 y 24° es el mismo.
+
+**Predicción escrita antes de lanzar** (vara única, densidad final ≥ 5, 20 semillas; piso del azar 3/20):
+
+| celda | predicción |
+|---|---|
+| 24° sin confusión, búsqueda evolucionada | ≤ 4/20 |
+| 24° sin confusión, búsqueda recta | ≥ 16/20 |
+| 12° sin confusión, búsqueda evolucionada | ≤ 6/20 |
+| 12° sin confusión, búsqueda recta | ≥ 16/20 |
+| 6° sin confusión, búsqueda recta | ≥ 16/20 |
+| 6° sin confusión, búsqueda evolucionada | sin predicción |
+| 6 y 24° con confusión | ≥ 16/20 |
+
+**Regla de decisión (contraste principal: 24°, recta contra evolucionada):**
+- **se mantiene** si se cumplen las dos predicciones de 24°;
+- **se mantiene en parte** si no se cumplen pero la diferencia va en el sentido predicho con p < 0.01 (Fisher, dos colas);
+- **desaparece** en otro caso, y la idea central sigue limitada a información exacta.
+
 ### Li et al. 2023: su "enjambre" no es el nuestro
 
 - **Su medida:** DoS = distancia media al vecino más cercano / √2·lado; DoA = |h_j + h_k|/2 con ese vecino. Entrena con 10 presas en un toro de 2 m. Al azar, DoS esperado = 0.5/√10/√2 = 22.4 %, justo su valor inicial (22 %). Termina en 19 %: **0.85 de la distancia al azar** (0.67 al final de un episodio). El DoA sube de 0.65 a 0.82 (azar: 0.64). O sea, alineación clara y agrupamiento leve.
